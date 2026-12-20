@@ -94,17 +94,14 @@ Future Internet — MDPI, 2026
 
 ## 🛠️ Site Tech Stack
 
-The site is a lightweight static build — no framework, no bundler, no package manager.
+A static page with no framework, no build step and no external libraries.
 
 | Layer | Technology |
 |---|---|
-| Structure | HTML5 (semantic) |
-| Styling | CSS3 with custom design tokens, responsive layout |
-| Behaviour | Vanilla JavaScript (ES6+) |
-| Grid/utilities | Bootstrap 4.4.1 (CSS + JS, minified, bundled locally) |
-| Animations | AOS 2.3.1 (CDN) + CSS keyframes for above-fold elements |
-| Heading font | Montserrat via Google Fonts |
-| Body font | Selawik Light (self-hosted, SIL OFL 1.1) |
+| Structure | HTML5 (semantic), native `<details>` for the project table |
+| Styling | `css/bsod.css`: one blue, one ink colour, two fonts, zero radius, zero shadows |
+| Behaviour | `js/bsod.js`: scroll-linked "% complete" counter and active nav state |
+| Fonts | Selawik (open-source Segoe UI metric-compatible, SIL OFL 1.1, self-hosted) + system monospace |
 
 ---
 
@@ -112,18 +109,13 @@ The site is a lightweight static build — no framework, no bundler, no package 
 
 ```text
 .
-├── index.html             # Main page
-├── style.css              # Main stylesheet
-├── README.md              # This file
-├── LICENSE                # MIT license (source code only)
-├── bootstrap-4.4.1-dist/  # Bootstrap assets (minified CSS/JS)
-├── fonts/                 # Selawik web fonts + fonts.css
-├── images/                # Images, icons, OG cover
-└── script/
-    └── script.js          # Custom JS (loader, navbar, scroll, AOS init)
+├── index.html     # Main page
+├── scan.html      # QR recovery page
+├── css/bsod.css   # Styles and design tokens
+├── js/bsod.js     # Scroll progress counter, nav state
+├── fonts/         # Selawik web fonts
+└── images/        # Avatar, QR code, favicon, OG cover
 ```
-
-The CV is linked externally via Google Drive and is not included in the repository.
 
 ---
 
@@ -146,9 +138,6 @@ The **personal content** — text, images, project descriptions, research refere
 ## 🙏 Acknowledgements
 
 - [Selawik](https://github.com/microsoft/Selawik) by Microsoft (Aaron Bell) — SIL Open Font License 1.1, used for body text.
-- [Montserrat](https://fonts.google.com/specimen/Montserrat) via Google Fonts — SIL OFL 1.1, used for headings.
-- [Bootstrap 4.4.1](https://getbootstrap.com/) — MIT License, used for grid and base utilities.
-- [AOS — Animate On Scroll](https://github.com/michalsnik/aos) — MIT License, used for scroll animations.
 
 ---
 
