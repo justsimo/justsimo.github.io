@@ -100,7 +100,9 @@ A static page with no framework, no build step and no external libraries.
 |---|---|
 | Structure | HTML5 (semantic), native `<details>` for the project table |
 | Styling | `css/bsod.css`: one blue, one ink colour, two fonts, zero radius, zero shadows |
-| Behaviour | `js/bsod.js`: scroll-linked "% complete" counter and active nav state |
+| Motion | Native only: scroll-driven animations (`animation-timeline`), `@property` counter, View Transitions (Restart button, index ↔ scan page). Everything is off with `prefers-reduced-motion` and the page stays complete without support. |
+| Behaviour | `js/bsod.js`: fallback counter, active nav state, Restart transition |
+| SEO / GEO / AEO | All content in the served HTML, JSON-LD `@graph` (ProfilePage, Person, ScholarlyArticle, WebSite), `robots.txt` (AI search crawlers allowed), `sitemap.xml`, visible "Last updated" |
 | Fonts | Selawik (open-source Segoe UI metric-compatible, SIL OFL 1.1, self-hosted) + system monospace |
 
 ---
@@ -111,6 +113,8 @@ A static page with no framework, no build step and no external libraries.
 .
 ├── index.html     # Main page
 ├── scan.html      # QR recovery page
+├── robots.txt     # crawlers, incl. AI search bots
+├── sitemap.xml
 ├── css/bsod.css   # Styles and design tokens
 ├── js/bsod.js     # Scroll progress counter, nav state
 ├── fonts/         # Selawik web fonts
