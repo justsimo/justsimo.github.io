@@ -1,0 +1,9 @@
+# Simone Gatto
+
+> Machine Learning Engineer at NTT DATA Italia (since January 2026), building NLP, RAG and Document AI pipelines for enterprise use cases. Published research on Machine Unlearning.
+
+- [Portfolio](https://justsimo.github.io/): current work, research, selected projects, work and education
+- [Paper: Machine Unlearning: A Perspective, Taxonomy, and Benchmark Evaluation (Future Internet, MDPI, 2026)](https://doi.org/10.3390/fi18030174)
+- [LinkedIn](https://www.linkedin.com/in/simone-gatto23/)
+- [GitHub](https://github.com/justsimo)
+- Contact: simonegatto.dev@gmail.com

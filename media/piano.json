@@ -1,0 +1,32 @@
+{
+  "_nota": "Piano media di justsimo (kit website-maker). Il sito è tipografico: una foto sola e l'immagine social.",
+  "slot": [
+    {
+      "id": "ritratto",
+      "pagina": "index.html",
+      "sezione": "Outside the code",
+      "descrizione": "Ritratto di Simone, taglio 4:5, sfondo neutro",
+      "ruolo": "normale",
+      "rapporto": "4:5",
+      "fuoco": "attention",
+      "larghezze": [320, 480, 640, 960],
+      "sizes": "(min-width: 56rem) 22rem, 70vw",
+      "alt": "Simone Gatto",
+      "decorativa": false,
+      "chi_la_fornisce": "Simone (dal sito attuale, 1025x1280)"
+    },
+    {
+      "id": "og",
+      "formato": "og",
+      "pagina": "index.html",
+      "sezione": "Open Graph",
+      "descrizione": "Card social 1200x630 generata dalla hero: blu, :) e il titolo",
+      "ruolo": "normale",
+      "rapporto": "1200:630",
+      "larghezze": [1200],
+      "alt": "Simone Gatto: AI systems that still work next month.",
+      "decorativa": false,
+      "chi_la_fornisce": "generata"
+    }
+  ]
+}
