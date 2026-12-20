@@ -1,476 +1,432 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simone Gatto, AI/ML Engineer: NLP, RAG and Document AI</title>
-<meta name="description" content="Simone Gatto is an AI/ML Engineer at NTT DATA Italia building NLP, RAG and Document AI systems, and co-author of a 2026 MDPI paper on Machine Unlearning."/>
-<meta name="author" content="Simone Gatto"/>
-<meta name="theme-color" content="#0074CF"/>
-<link rel="canonical" href="https://justsimo.github.io/"/>
-<meta property="og:type" content="profile"/>
-<meta property="og:url" content="https://justsimo.github.io/"/>
-<meta property="og:title" content="Simone Gatto, AI/ML Engineer: NLP, RAG and Document AI"/>
-<meta property="og:description" content="AI/ML Engineer building measurable, reliable NLP, RAG and Document AI systems. Peer-reviewed research on Machine Unlearning (MDPI, 2026)."/>
-<meta property="og:image" content="https://justsimo.github.io/images/og-cover.png"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Blue screen parody: Your PC ran into an AI/ML Engineer. Simone Gatto."/>
-<meta property="og:site_name" content="Simone Gatto"/>
-<meta property="og:locale" content="en_US"/>
-<meta property="profile:first_name" content="Simone"/>
-<meta property="profile:last_name" content="Gatto"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Simone Gatto, AI/ML Engineer: NLP, RAG and Document AI"/>
-<meta name="twitter:description" content="AI/ML Engineer building measurable, reliable NLP, RAG and Document AI systems. Peer-reviewed research on Machine Unlearning."/>
-<meta name="twitter:image" content="https://justsimo.github.io/images/og-cover.png"/>
-<link rel="icon" href="images/favicon.ico" sizes="any"/>
-<link rel="icon" href="images/favicon.svg" type="image/svg+xml"/>
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
-<link rel="preload" href="fonts/selawkl.woff" as="font" type="font/woff" crossorigin/>
-<link href="css/bsod.css?v=4" rel="stylesheet"/>
+<meta name="description" content="Simone Gatto is an AI/ML Engineer at NTT DATA Italia building NLP, RAG and Document AI systems, and co-author of a 2026 MDPI paper on Machine Unlearning.">
+<meta name="author" content="Simone Gatto">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0074CF">
+<link rel="canonical" href="https://justsimo.github.io/">
+
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://justsimo.github.io/">
+<meta property="og:site_name" content="Simone Gatto">
+<meta property="og:title" content="Simone Gatto, AI/ML Engineer: NLP, RAG and Document AI">
+<meta property="og:description" content="AI/ML Engineer building measurable, reliable NLP, RAG and Document AI systems. Peer-reviewed research on Machine Unlearning (MDPI, 2026).">
+<meta property="og:image" content="https://justsimo.github.io/images/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Windows blue screen parody that reads: Your PC ran into an AI/ML Engineer. Simone Gatto.">
+<meta property="og:locale" content="en_US">
+<meta property="profile:first_name" content="Simone">
+<meta property="profile:last_name" content="Gatto">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+<link rel="preload" href="fonts/selawkl.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=5">
+<script type="module" src="js/site.js?v=5"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://justsimo.github.io/#page",
+      "url": "https://justsimo.github.io/",
+      "name": "Simone Gatto, AI/ML Engineer",
+      "inLanguage": "en",
+      "dateModified": "2026-12-20",
+      "mainEntity": { "@id": "https://justsimo.github.io/#person" },
+      "isPartOf": { "@id": "https://justsimo.github.io/#site" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://justsimo.github.io/#person",
+      "name": "Simone Gatto",
+      "url": "https://justsimo.github.io/",
+      "image": "https://justsimo.github.io/images/avatar-640.webp",
+      "jobTitle": "Machine Learning Engineer",
+      "description": "AI/ML Engineer building measurable, reliable NLP, RAG and Document AI systems, with peer-reviewed research on Machine Unlearning.",
+      "worksFor": { "@type": "Organization", "name": "NTT DATA Italia" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Calabria" },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "MSc Computer Engineering, Artificial Intelligence and Machine Learning",
+          "recognizedBy": { "@type": "CollegeOrUniversity", "name": "University of Calabria" }
+        }
+      ],
+      "email": "mailto:simonegatto.dev@gmail.com",
+      "sameAs": ["https://www.linkedin.com/in/simone-gatto23/", "https://github.com/justsimo"],
+      "knowsLanguage": ["it", "en", "es"],
+      "knowsAbout": ["Natural Language Processing", "Retrieval-Augmented Generation", "Document AI", "Machine Unlearning", "Responsible AI", "Model Evaluation", "Computer Vision", "Agentic AI"]
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.3390/fi18030174",
+      "headline": "Machine Unlearning: A Perspective, Taxonomy, and Benchmark Evaluation",
+      "datePublished": "2026",
+      "isPartOf": { "@type": "Periodical", "name": "Future Internet", "publisher": { "@type": "Organization", "name": "MDPI" } },
+      "author": [
+        { "@id": "https://justsimo.github.io/#person" },
+        { "@type": "Person", "name": "Cristian Cosentino" },
+        { "@type": "Person", "name": "Fabrizio Marozzo" },
+        { "@type": "Person", "name": "Pietro Liò" }
+      ],
+      "sameAs": "https://doi.org/10.3390/fi18030174"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://justsimo.github.io/#site",
+      "url": "https://justsimo.github.io/",
+      "name": "Simone Gatto",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://justsimo.github.io/#person" }
+    }
+  ]
+}
+</script>
 </head>
+
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
-  <a class="bar-id" href="#top">SIMONE_GATTO.SYS</a>
-  <nav aria-label="Primary">
-    <ol class="bar-nav">
-      <li><a href="#about"><span>0x01</span> About</a></li>
-      <li><a href="#research"><span>0x02</span> Research</a></li>
-      <li><a href="#processes"><span>0x03</span> Projects</a></li>
-      <li><a href="#log"><span>0x04</span> Log</a></li>
-      <li><a href="#side"><span>0x05</span> Side</a></li>
-    </ol>
+  <a class="bar__name" href="#top" translate="no">Simone Gatto</a>
+  <nav class="bar__nav" aria-label="Sections">
+    <button class="bar__menu" type="button" popovertarget="menu" aria-label="Open the section menu">Menu</button>
+    <ul class="menu" id="menu" popover>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#people">People</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </nav>
-  <a class="bar-cta invert" href="mailto:simonegatto.dev@gmail.com">Write me</a>
 </header>
 
 <main id="main">
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <p class="smiley" aria-hidden="true">:)</p>
-    <h1 class="hero-title" id="hero-title" tabindex="-1">
-      Your PC ran into Simone Gatto, an AI/ML Engineer.
-    </h1>
-    <p class="hero-lead">
-      I build NLP, RAG and Document AI systems at NTT DATA Italia that are measurable,
-      reliable and still work next month. We’re just collecting some info, and then
-      you can decide whether to hire me.
-    </p>
-    <p class="hero-progress" aria-hidden="true"><span data-progress></span>% complete</p>
 
-    <div class="hero-meta">
-      <a class="qr" href="scan.html" title="Recovery page">
-        <img src="images/qr-code.svg" width="112" height="112" alt="QR code: open the recovery page"/>
+  <section class="screen hero" id="top" aria-labelledby="hero-title">
+    <p class="hero__face" aria-hidden="true">:)</p>
+    <h1 class="hero__title" id="hero-title" tabindex="-1">Your PC ran into Simone Gatto, an AI/ML Engineer.</h1>
+    <p class="hero__lead">I build NLP, RAG and Document AI systems at NTT DATA Italia that are measurable, reliable and still work next month. We’re just collecting some info, and then you can decide whether to hire me.</p>
+    <p class="hero__progress" aria-hidden="true"><span class="pct"></span>% complete</p>
+
+    <div class="hero__info">
+      <a class="qr" href="scan.html" aria-label="Open the recovery page">
+        <img src="images/qr-code.png" width="116" height="116" alt="">
       </a>
-      <div class="hero-meta-text">
-        <p>For more information about this engineer, read the
-          <a href="#research">peer-reviewed paper</a> or scroll down.</p>
-        <p>If you’re hiring, give your recruiter this info:<br/>
-          Stop code: <strong class="mono">SCAN_IT</strong></p>
-        <p class="hero-actions">
-          <a class="btn invert" href="mailto:simonegatto.dev@gmail.com">Write me</a>
-          <a class="btn" href="https://drive.google.com/file/d/1HHSPSjnBYm_25A9JIma63bdTLTbkVdCe/view?usp=sharing" rel="noopener" target="_blank">Download CV</a>
+      <div class="hero__info-text">
+        <p>For more information about this engineer, read the <a href="#research">peer-reviewed paper</a> or keep scrolling.</p>
+        <p>If you’re hiring, give your recruiter this info:<br>Stop code: <span translate="no">SCAN_IT</span></p>
+        <p class="actions">
+          <a class="button button--solid" href="mailto:simonegatto.dev@gmail.com">Email me</a>
+          <a class="button" href="https://drive.google.com/file/d/1HHSPSjnBYm_25A9JIma63bdTLTbkVdCe/view?usp=sharing" rel="noopener" target="_blank">Download CV</a>
         </p>
       </div>
     </div>
   </section>
 
-  <section class="sect" id="about" aria-labelledby="about-t">
-    <p class="stop">*** STOP: 0x01 (ABOUT_ME, MEASURABLE, RELIABLE)</p>
-    <h2 id="about-t">About</h2>
-    <div class="about">
-      <div class="about-text">
-        <p class="lead">I care about one thing above all: AI systems that are <strong>measurable</strong>, <strong>reliable</strong> and useful outside the lab, not just on benchmarks.</p>
-        <p>My work spans applied AI, from NLP pipelines to document intelligence. My research in <strong>Machine Unlearning</strong> keeps me honest about what happens to data, and to people, once a model has learned it. Responsible AI is not a buzzword for me: it is a design constraint.</p>
-        <dl class="kv">
-          <div><dt class="mono">RUNTIME_NOW</dt><dd>Enterprise RAG and Document AI pipelines. Studying how agentic AI (multi-step reasoning, tool use, orchestration) changes what production systems can do.</dd></div>
-          <div><dt class="mono">LANGUAGES</dt><dd class="mono">it-IT native · en-GB B2 · es-ES A2</dd></div>
+  <section class="screen" id="work" aria-labelledby="work-title">
+    <h2 id="work-title">What I work on</h2>
+    <div class="work">
+      <div class="work__text flow">
+        <p class="answer">I build NLP, RAG and Document AI pipelines for enterprise clients, and I evaluate them until the numbers hold up outside the lab.</p>
+        <p>At NTT DATA Italia my work goes from experimental prototypes to production systems: model evaluation, agentic patterns, and integration with search and retrieval infrastructure. My research on Machine Unlearning keeps me honest about what happens to data, and to people, once a model has learned it. Responsible AI is not a slogan for me; it is a design constraint.</p>
+        <dl class="facts">
+          <div><dt>Now</dt><dd>Enterprise RAG and Document AI pipelines, and how agentic AI (multi-step reasoning, tool use, orchestration) changes what production systems can do.</dd></div>
+          <div><dt>Research</dt><dd>Machine Unlearning: making models forget specific data while keeping what they know.</dd></div>
+          <div><dt>Languages</dt><dd>Italian (native), English (B2), Spanish (A2)</dd></div>
         </dl>
       </div>
-      <figure class="about-photo">
+      <figure class="portrait">
         <picture>
-          <source srcset="images/avatar.webp" type="image/webp"/>
-          <img src="images/avatar.png" width="400" height="500" loading="lazy" alt="Portrait of Simone Gatto"/>
+          <source type="image/avif" srcset="images/avatar-320.avif 320w, images/avatar-640.avif 640w" sizes="(min-width: 900px) 300px, 240px">
+          <img src="images/avatar-640.webp" srcset="images/avatar-320.webp 320w, images/avatar-640.webp 640w" sizes="(min-width: 900px) 300px, 240px" width="640" height="799" loading="lazy" decoding="async" alt="Portrait of Simone Gatto in a suit and tie, smiling">
         </picture>
-        <figcaption class="mono">IMG_0001.DMP · user: simone</figcaption>
       </figure>
     </div>
+    <p class="stopcode" aria-hidden="true">Stop code: <span>MEASURABLE_AND_RELIABLE</span></p>
   </section>
 
-  <section class="sect" id="research" aria-labelledby="research-t">
-    <p class="stop">*** STOP: 0x02 (RESEARCH_PEER_REVIEWED, MDPI_2026)</p>
-    <h2 id="research-t" class="sr-only">Research</h2>
-    <article class="paper">
-      <p class="paper-venue mono">Future Internet · MDPI · 2026 · peer-reviewed</p>
-      <h3 class="paper-title">Machine Unlearning: A Perspective, Taxonomy, and Benchmark Evaluation</h3>
-      <p class="paper-authors"><strong>Simone Gatto</strong>, Cristian Cosentino, Fabrizio Marozzo, Pietro Liò</p>
-      <div class="paper-grid">
-        <p class="paper-abstract">How do you make a trained model forget specific data while keeping what it knows? The paper proposes a taxonomy of Machine Unlearning methods and benchmarks them on a supervised NLP task.</p>
-        <dl class="kv kv--tight">
-          <div><dt class="mono">MODEL</dt><dd class="mono">DistilBERT</dd></div>
-          <div><dt class="mono">DATASET</dt><dd class="mono">AG News</dd></div>
-          <div><dt class="mono">METHODS</dt><dd class="mono">Retraining · SISA · approximate unlearning</dd></div>
-          <div><dt class="mono">METRICS</dt><dd class="mono">utility · forgetting · privacy · efficiency</dd></div>
-        </dl>
-      </div>
-      <p><a class="btn invert" href="https://doi.org/10.3390/fi18030174" rel="noopener" target="_blank">Read the paper</a>
-         <span class="paper-doi mono">doi:10.3390/fi18030174</span></p>
+  <section class="screen" id="research" aria-labelledby="research-title">
+    <h2 id="research-title">Peer-reviewed research on Machine Unlearning</h2>
+    <article class="paper flow">
+      <p class="answer">How do you make a trained model forget specific data while keeping what it knows? Our paper maps the methods and measures them on a real NLP task.</p>
+      <h3 class="paper__title"><cite>Machine Unlearning: A Perspective, Taxonomy, and Benchmark Evaluation</cite></h3>
+      <p class="paper__meta"><strong>Simone Gatto</strong>, Cristian Cosentino, Fabrizio Marozzo, Pietro Liò. <em>Future Internet</em>, MDPI, 2026.</p>
+      <dl class="facts facts--paper">
+        <div><dt>Model</dt><dd>DistilBERT</dd></div>
+        <div><dt>Dataset</dt><dd>AG News</dd></div>
+        <div><dt>Methods</dt><dd>Retraining, SISA and approximate unlearning</dd></div>
+        <div><dt>Measured on</dt><dd>Utility, forgetting, privacy and efficiency</dd></div>
+      </dl>
+      <p class="actions">
+        <a class="button button--solid" href="https://doi.org/10.3390/fi18030174" rel="noopener" target="_blank">Read the paper</a>
+        <span class="doi">DOI <a href="https://doi.org/10.3390/fi18030174" rel="noopener" target="_blank" translate="no">10.3390/fi18030174</a></span>
+      </p>
+      <p class="note">It grew out of my Master’s thesis, <cite>Erasing Data Influence: Machine Unlearning for Privacy in Machine Learning Models</cite>.</p>
     </article>
+    <p class="stopcode" aria-hidden="true">Stop code: <span>RESEARCH_PEER_REVIEWED</span></p>
   </section>
 
-  <section class="sect" id="processes" aria-labelledby="proc-t">
-    <p class="stop">*** STOP: 0x03 (PROCESSES_RUNNING, COUNT=8)</p>
-    <h2 id="proc-t">Projects</h2>
-    <div class="proc-table" role="list">
-      <div class="proc-head mono" aria-hidden="true"><span>PID</span><span>PROCESS</span><span>DOMAIN</span><span>STACK</span><span></span></div>
-      <details class="proc">
-        <summary>
-          <span class="proc-pid mono">0x01</span>
-          <h3 class="proc-name">Arithmetic Reasoning with Transformers</h3>
-          <span class="proc-desc">Can a Transformer learn to compute the Greatest Common Divisor as a sequence-to-sequence task?</span>
-          <span class="proc-dom mono">ML research</span>
-          <span class="proc-stack mono">Python · PyTorch · Transformers</span>
-          <span class="proc-toggle mono" aria-hidden="true"></span>
-        </summary>
-        <div class="proc-body">
-          
-          <p>Designed tokenisation schemes across multiple bases, tested uniform and log-uniform training distributions, and evaluated accuracy, grokking dynamics and out-of-distribution generalisation on natural and stratified test sets.</p>
-          <p class="proc-skills mono">Transformers, Sequence-to-Sequence Modeling, Tokenization, Synthetic Data Generation, Training-Distribution Design, Grokking Analysis, Model Probing, Evaluation Protocols &amp; Metrics, Python, PyTorch</p>
-        </div>
-      </details>
-      <details class="proc">
-        <summary>
-          <span class="proc-pid mono">0x02</span>
-          <h3 class="proc-name">Aerial Power Grid Detection</h3>
-          <span class="proc-desc">Instance detection and segmentation of power cables and towers from aerial imagery, with YOLOv9-e on the TTPLA dataset.</span>
-          <span class="proc-dom mono">Computer vision</span>
-          <span class="proc-stack mono">YOLOv9 · Optuna · Roboflow</span>
-          <span class="proc-toggle mono" aria-hidden="true"></span>
-        </summary>
-        <div class="proc-body">
-          
-          <p>Designed the full data pipeline: augmentation (resize, flips, crops, rotations, shear), Kaggle-based training and Optuna-driven hyperparameter search targeting mAP50.</p>
-          <p class="proc-skills mono">Object Detection, Instance Segmentation, Data Augmentation, Annotation Pipelines, Dataset Management, Hyperparameter Optimization, Model Evaluation (mAP), Python, PyTorch, YOLOv9, Roboflow, Optuna, Kaggle</p>
-        </div>
-      </details>
-      <details class="proc">
-        <summary>
-          <span class="proc-pid mono">0x03</span>
-          <h3 class="proc-name">Climate Discourse Sentiment Analysis</h3>
-          <span class="proc-desc">Sentiment analysis of Twitter conversations around COP26 and COP27, comparing lexicon-based and transformer-based models.</span>
-          <span class="proc-dom mono">NLP</span>
-          <span class="proc-stack mono">Twitter-RoBERTa · VADER · spaCy</span>
-          <span class="proc-toggle mono" aria-hidden="true"></span>
-        </summary>
-        <div class="proc-body">
-          
-          <p>Harmonised multi-source datasets, extracted temporal and geospatial signals, compared VADER and Twitter-RoBERTa outputs, and used regression models to interpret sentiment dynamics over time.</p>
-          <p class="proc-skills mono">NLP, Sentiment Analysis, Text Preprocessing, Feature Engineering, Time-Series Analysis, Model Comparison, Python, Hugging Face Transformers, Twitter-RoBERTa, VADER, spaCy, NLTK, Pandas, scikit-learn</p>
-        </div>
-      </details>
-      <details class="proc">
-        <summary>
-          <span class="proc-pid mono">0x04</span>
-          <h3 class="proc-name">xG Football Shot Classifier</h3>
-          <span class="proc-desc">Three-class shot outcome classifier (no goal, on target, goal) on Expected Goals data from the top five European leagues, 2017/18.</span>
-          <span class="proc-dom mono">ML</span>
-          <span class="proc-stack mono">XGBoost · scikit-learn · Pandas</span>
-          <span class="proc-toggle mono" aria-hidden="true"></span>
-        </summary>
-        <div class="proc-body">
-          
-          <p>Engineered features from pitch coordinates, modelled xG, and benchmarked Voting, MLP, XGBoost and Random Forest with grid search optimisation.</p>
-          <p class="proc-skills mono">Data Cleaning &amp; Preprocessing, Feature Engineering, Multiclass Classification, Predictive Modeling, Model Comparison, Grid Search, Python, Pandas, NumPy, scikit-learn, XGBoost, Random Forest, SVM, Matplotlib &amp; Seaborn</p>
-        </div>
-      </details>
-      <details class="proc">
-        <summary>
-          <span class="proc-pid mono">0x05</span>
-          <h3 class="proc-name">Distributed Leader Election System</h3>
-          <span class="proc-desc">Fault-tolerant distributed coordinator with automatic leader election, built on Apache ZooKeeper.</span>
-          <span class="proc-dom mono">Distributed systems</span>
-          <span class="proc-stack mono">ZooKeeper · Java · Docker</span>
-          <span class="proc-toggle mono" aria-hidden="true"></span>
-        </summary>
-        <div class="proc-body">
-          
-          <p>Implemented Java clients using ephemeral sequential znodes and predecessor watchers for failure detection and re-election, with controlled crash testing via Docker Compose.</p>
-          <p class="proc-skills mono">Distributed Systems, Leader Election, High-Availability Design, Fault Detection, Integration Testing, Apache ZooKeeper, ZooKeeper Java API, Java, Docker, Docker Compose, Linux CLI</p>
-        </div>
-      </details>
-      <details class="proc">
-        <summary>
-          <span class="proc-pid mono">0x06</span>
-          <h3 class="proc-name">Low-Level FSS Optimisation</h3>
-          <span class="proc-desc">The Fish School Search metaheuristic implemented at hardware level, with SIMD vectorisation and parallel computing.</span>
-          <span class="proc-dom mono">Systems</span>
-          <span class="proc-stack mono">C · x86 Assembly · AVX</span>
-          <span class="proc-toggle mono" aria-hidden="true"></span>
-        </summary>
-        <div class="proc-body">
-          
-          <p>Built the numeric core in C and x86 Assembly with 32-bit SSE and 64-bit AVX execution paths, applying loop unrolling, cache-friendly memory access and OpenMP parallelisation.</p>
-          <p class="proc-skills mono">Low-Level Optimization, SIMD Vectorization, Loop Unrolling, Cache-Friendly Memory Access, Parallel Computing, Metaheuristic Optimization, C, x86 Assembly (32/64-bit), SSE, AVX, OpenMP</p>
-        </div>
-      </details>
-      <details class="proc">
-        <summary>
-          <span class="proc-pid mono">0x07</span>
-          <h3 class="proc-name">YourBestWinery: Wine Sales Platform</h3>
-          <span class="proc-desc">End-to-end design of a certified wine sales platform for B2C and B2B flows, from stakeholder requirements to microservice architecture.</span>
-          <span class="proc-dom mono">Software design</span>
-          <span class="proc-stack mono">Spring · OAuth2 · Keycloak</span>
-          <span class="proc-toggle mono" aria-hidden="true"></span>
-        </summary>
-        <div class="proc-body">
-          
-          <p>Modelled goals, use cases and dependencies with GOREM, then designed a Purchase microservice using Spring, REST APIs and OAuth2/Keycloak, with SCRUM delivery planning.</p>
-          <p class="proc-skills mono">Requirements Engineering, Goal Modeling (GORE), Use-Case Modeling, Microservices Design, REST API Design, Agile / SCRUM, Project Planning (Gantt), Spring, OAuth2, Keycloak</p>
-        </div>
-      </details>
-      <details class="proc">
-        <summary>
-          <span class="proc-pid mono">0x08</span>
-          <h3 class="proc-name">Beach Resort Reservation System</h3>
-          <span class="proc-desc">Full-stack reservation platform for a beach resort, covering booking, inventory and user management end to end.</span>
-          <span class="proc-dom mono">Web</span>
-          <span class="proc-stack mono">Java EE · JSF · Hibernate</span>
-          <span class="proc-toggle mono" aria-hidden="true"></span>
-        </summary>
-        <div class="proc-body">
-          
-          <p>Implemented registration, umbrella and service availability, CRUD booking and a user dashboard with history and summary using JSF/PrimeFaces, EJB and Hibernate/JPA on JBoss/WildFly.</p>
-          <p class="proc-skills mono">Full-Stack Web Development, MVC Architecture, CRUD, Authentication &amp; Sessions, Input Validation, Error Handling, Java EE, EJB, JSF, PrimeFaces, Hibernate / JPA, JBoss / WildFly</p>
-        </div>
-      </details>
-    </div>
+  <section class="screen" id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Eight projects, from Transformers to x86 Assembly</h2>
+    <p class="answer">University and personal projects across machine learning, NLP, computer vision, distributed systems and the web. Open one to see how it was built.</p>
+    <ol class="procs">
+      <li>
+        <details class="proc" name="project">
+          <summary>
+            <h3 class="proc__name">Arithmetic Reasoning with Transformers</h3>
+            <span class="proc__desc">Can a Transformer learn to compute the Greatest Common Divisor as a sequence-to-sequence task?</span>
+            <span class="proc__area">ML research</span>
+          </summary>
+          <div class="proc__body flow">
+            <p>Designed tokenisation schemes across several number bases, tested uniform and log-uniform training distributions, and evaluated accuracy, grokking dynamics and out-of-distribution generalisation on natural and stratified test sets.</p>
+            <p class="stack"><span>Built with</span> Python, PyTorch, Transformers, synthetic data generation, model probing</p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="proc" name="project">
+          <summary>
+            <h3 class="proc__name">Aerial Power Grid Detection</h3>
+            <span class="proc__desc">Detection and segmentation of power cables and towers in aerial images, with YOLOv9-e on the TTPLA dataset.</span>
+            <span class="proc__area">Computer vision</span>
+          </summary>
+          <div class="proc__body flow">
+            <p>Designed the full data pipeline: augmentation (resize, flips, crops, rotations, shear), training on Kaggle and an Optuna hyperparameter search targeting mAP50.</p>
+            <p class="stack"><span>Built with</span> Python, PyTorch, YOLOv9, Roboflow, Optuna, Kaggle</p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="proc" name="project">
+          <summary>
+            <h3 class="proc__name">Climate Discourse Sentiment Analysis</h3>
+            <span class="proc__desc">Sentiment of Twitter conversations around COP26 and COP27, comparing lexicon-based and transformer-based models.</span>
+            <span class="proc__area">NLP</span>
+          </summary>
+          <div class="proc__body flow">
+            <p>Harmonised datasets from several sources, extracted temporal and geographic signals, compared VADER with Twitter-RoBERTa, and used regression models to read how sentiment moved over time.</p>
+            <p class="stack"><span>Built with</span> Python, Hugging Face Transformers, Twitter-RoBERTa, VADER, spaCy, NLTK, Pandas, scikit-learn</p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="proc" name="project">
+          <summary>
+            <h3 class="proc__name">xG Football Shot Classifier</h3>
+            <span class="proc__desc">A three-class shot outcome classifier (no goal, on target, goal) on Expected Goals data from Europe’s top five leagues, 2017/18.</span>
+            <span class="proc__area">Machine learning</span>
+          </summary>
+          <div class="proc__body flow">
+            <p>Engineered features from pitch coordinates, modelled xG, and compared Voting, MLP, XGBoost and Random Forest classifiers with grid search.</p>
+            <p class="stack"><span>Built with</span> Python, Pandas, NumPy, scikit-learn, XGBoost, Matplotlib, Seaborn</p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="proc" name="project">
+          <summary>
+            <h3 class="proc__name">Distributed Leader Election System</h3>
+            <span class="proc__desc">A fault-tolerant distributed coordinator with automatic leader election, built on Apache ZooKeeper.</span>
+            <span class="proc__area">Distributed systems</span>
+          </summary>
+          <div class="proc__body flow">
+            <p>Java clients use ephemeral sequential znodes and predecessor watchers to detect failures and elect a new leader; crashes were tested on purpose with Docker Compose.</p>
+            <p class="stack"><span>Built with</span> Java, Apache ZooKeeper, Docker, Docker Compose, Linux</p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="proc" name="project">
+          <summary>
+            <h3 class="proc__name">Low-Level FSS Optimisation</h3>
+            <span class="proc__desc">The Fish School Search metaheuristic written close to the hardware, with SIMD vectorisation and parallel computing.</span>
+            <span class="proc__area">Systems</span>
+          </summary>
+          <div class="proc__body flow">
+            <p>The numeric core is written in C and x86 Assembly, with 32-bit SSE and 64-bit AVX paths, loop unrolling, cache-friendly memory access and OpenMP parallelisation.</p>
+            <p class="stack"><span>Built with</span> C, x86 Assembly, SSE, AVX, OpenMP</p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="proc" name="project">
+          <summary>
+            <h3 class="proc__name">YourBestWinery: Wine Sales Platform</h3>
+            <span class="proc__desc">End-to-end design of a certified wine sales platform for consumers and businesses, from requirements to microservices.</span>
+            <span class="proc__area">Software design</span>
+          </summary>
+          <div class="proc__body flow">
+            <p>Modelled goals, use cases and dependencies with GOREM, then designed a Purchase microservice with Spring, REST APIs and OAuth2/Keycloak, planned in Scrum sprints.</p>
+            <p class="stack"><span>Built with</span> Spring, REST, OAuth2, Keycloak, Scrum</p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="proc" name="project">
+          <summary>
+            <h3 class="proc__name">Beach Resort Reservation System</h3>
+            <span class="proc__desc">A full-stack booking platform for a beach resort, covering reservations, availability and user accounts.</span>
+            <span class="proc__area">Web</span>
+          </summary>
+          <div class="proc__body flow">
+            <p>Registration, umbrella and service availability, booking management and a user dashboard with history, built with JSF/PrimeFaces, EJB and Hibernate/JPA on JBoss/WildFly.</p>
+            <p class="stack"><span>Built with</span> Java EE, JSF, PrimeFaces, EJB, Hibernate, WildFly</p>
+          </div>
+        </details>
+      </li>
+    </ol>
+    <p class="stopcode" aria-hidden="true">Stop code: <span>PROCESSES_RUNNING</span></p>
   </section>
 
-  <section class="sect" id="log" aria-labelledby="log-t">
-    <p class="stop">*** STOP: 0x04 (CAREER_LOG, 2011–NOW)</p>
-    <h2 id="log-t">Log</h2>
-    <ol class="log">
-      <li class="log-row">
-        <p class="log-when mono"><time datetime="2026-01">2026-01</time> → NOW</p>
-        <p class="log-type mono">[WORK]</p>
-        <div class="log-what">
-          <h3>Machine Learning Engineer <span class="log-org">@ NTT DATA Italia</span></h3>
-          <p>Building NLP, RAG and Document AI pipelines for enterprise use cases, from prototypes to production. Model evaluation, agentic patterns, integration with search and retrieval infrastructure.</p>
+  <section class="screen" id="tools" aria-labelledby="tools-title">
+    <h2 id="tools-title">Tools I work with</h2>
+    <p class="answer">Python and PyTorch every day, the Hugging Face and LlamaIndex stack for language models, and Docker, FastAPI and search engines to put them into production.</p>
+    <dl class="facts facts--tools">
+      <div><dt>Languages</dt><dd>Python, Java, JavaScript, C, C++, PHP, Bash, SQL</dd></div>
+      <div><dt>Machine learning</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, NumPy, Pandas, SciPy, Optuna</dd></div>
+      <div><dt>NLP and generative AI</dt><dd>LlamaIndex, Ollama, sentence-transformers, Docling, spaCy, NLTK, VADER</dd></div>
+      <div><dt>Computer vision</dt><dd>YOLOv9, OpenCV, Roboflow</dd></div>
+      <div><dt>Backend and data</dt><dd>FastAPI, Pydantic, Elasticsearch, OpenSearch, PostgreSQL, MySQL, Spring, Java EE, Hibernate</dd></div>
+      <div><dt>Workflow</dt><dd>Git, GitHub, GitLab, Docker, Docker Compose, Linux, Jupyter, Google Colab, Kaggle</dd></div>
+    </dl>
+    <p class="stopcode" aria-hidden="true">Stop code: <span>DEPENDENCIES_RESOLVED</span></p>
+  </section>
+
+  <section class="screen" id="career" aria-labelledby="career-title">
+    <h2 id="career-title">Career and education</h2>
+    <p class="answer">Machine Learning Engineer at NTT DATA Italia since January 2026, after an MSc in Computer Engineering (AI and Machine Learning) at the University of Calabria.</p>
+    <ol class="log" reversed>
+      <li class="log__item">
+        <p class="log__when"><time datetime="2026-01">Jan 2026</time> to now</p>
+        <div class="log__what">
+          <h3>Machine Learning Engineer, <span>NTT DATA Italia</span></h3>
+          <p>NLP, RAG and Document AI pipelines for enterprise use, from prototypes to production: model evaluation, agentic patterns, search and retrieval integration.</p>
         </div>
       </li>
-      <li class="log-row">
-        <p class="log-when mono"><time datetime="2021-09">2021-09</time> → <time datetime="2025-12">2025-12</time></p>
-        <p class="log-type mono">[EDU]</p>
-        <div class="log-what">
-          <h3>MSc Computer Engineering, AI &amp; Machine Learning <span class="log-org">@ University of Calabria</span></h3>
-          <p>Thesis: <em>Erasing Data Influence: Machine Unlearning for Privacy in Machine Learning Models</em>. Evaluated unlearning methods on Transformer NLP models for forgetting, utility, privacy risk and efficiency.</p>
+      <li class="log__item">
+        <p class="log__when"><time datetime="2021-09">Sep 2021</time> to <time datetime="2025-12">Dec 2025</time></p>
+        <div class="log__what">
+          <h3>MSc Computer Engineering, AI and Machine Learning, <span>University of Calabria</span></h3>
+          <p>Thesis on Machine Unlearning for Transformer NLP models: forgetting, utility, privacy risk and efficiency.</p>
         </div>
       </li>
-      <li class="log-row">
-        <p class="log-when mono"><time datetime="2023-06">2023-06</time> → <time datetime="2024-06">2024-06</time></p>
-        <p class="log-type mono">[WORK]</p>
-        <div class="log-what">
-          <h3>University Tutor <span class="log-org">@ University of Calabria</span></h3>
+      <li class="log__item">
+        <p class="log__when"><time datetime="2023-06">Jun 2023</time> to <time datetime="2024-06">Jun 2024</time></p>
+        <div class="log__what">
+          <h3>University Tutor, <span>University of Calabria</span></h3>
           <p>Helped students find their way through academic procedures and services.</p>
         </div>
       </li>
-      <li class="log-row">
-        <p class="log-when mono"><time datetime="2022-12">2022-12</time> → <time datetime="2023-12">2023-12</time></p>
-        <p class="log-type mono">[CIVIC]</p>
-        <div class="log-what">
-          <h3>Volunteer Operator, Digital Civil Service <span class="log-org">@ Department of Digital Transformation</span></h3>
-          <p>Frontline digital support to citizens in the <em>Cohesion and Digital Inclusion Helpdesk</em> programme.</p>
+      <li class="log__item">
+        <p class="log__when"><time datetime="2022-12">Dec 2022</time> to <time datetime="2023-12">Dec 2023</time></p>
+        <div class="log__what">
+          <h3>Digital Civil Service volunteer, <span>Department of Digital Transformation</span></h3>
+          <p>Front-line digital help for citizens in the Cohesion and Digital Inclusion Helpdesk programme.</p>
         </div>
       </li>
-      <li class="log-row">
-        <p class="log-when mono"><time datetime="2021-02">2021-02</time> → <time datetime="2021-07">2021-07</time></p>
-        <p class="log-type mono">[WORK]</p>
-        <div class="log-what">
-          <h3>Web Developer (internship) <span class="log-org">@ Fisima</span></h3>
+      <li class="log__item">
+        <p class="log__when"><time datetime="2021-02">Feb 2021</time> to <time datetime="2021-07">Jul 2021</time></p>
+        <div class="log__what">
+          <h3>Web Developer intern, <span>Fisima</span></h3>
           <p>Websites, landing pages and WooCommerce shops on WordPress.</p>
         </div>
       </li>
-      <li class="log-row">
-        <p class="log-when mono"><time datetime="2020-05">2020-05</time> → <time datetime="2021-05">2021-05</time></p>
-        <p class="log-type mono">[EDU]</p>
-        <div class="log-what">
-          <h3>Full Stack Development <span class="log-org">@ Start2Impact</span></h3>
-          <p>HTML, CSS, JavaScript, WordPress, PHP, MySQL.</p>
+      <li class="log__item">
+        <p class="log__when"><time datetime="2020-05">May 2020</time> to <time datetime="2021-05">May 2021</time></p>
+        <div class="log__what">
+          <h3>Full Stack Development course, <span>Start2Impact</span></h3>
+          <p>HTML, CSS, JavaScript, WordPress, PHP and MySQL.</p>
         </div>
       </li>
-      <li class="log-row">
-        <p class="log-when mono"><time datetime="2016-09">2016-09</time> → <time datetime="2021-04">2021-04</time></p>
-        <p class="log-type mono">[EDU]</p>
-        <div class="log-what">
-          <h3>BSc Computer Engineering <span class="log-org">@ University of Calabria</span></h3>
+      <li class="log__item">
+        <p class="log__when"><time datetime="2016-09">Sep 2016</time> to <time datetime="2021-04">Apr 2021</time></p>
+        <div class="log__what">
+          <h3>BSc Computer Engineering, <span>University of Calabria</span></h3>
           <p>Thesis: a virtual environmental sensor for speech recognition, built on Node-RED.</p>
         </div>
       </li>
-      <li class="log-row">
-        <p class="log-when mono"><time datetime="2014-09">2014-09</time></p>
-        <p class="log-type mono">[EDU]</p>
-        <div class="log-what">
-          <h3>English B2 with Merit, GESE Grade 7 <span class="log-org">@ Trinity College London · Alpha College Dublin</span></h3>
-          
+      <li class="log__item">
+        <p class="log__when"><time datetime="2014-09">Sep 2014</time></p>
+        <div class="log__what">
+          <h3>English B2 with Merit (GESE Grade 7), <span>Trinity College London</span></h3>
+          <p>Taken at Alpha College, Dublin.</p>
         </div>
       </li>
-      <li class="log-row">
-        <p class="log-when mono"><time datetime="2011-09">2011-09</time> → <time datetime="2016-07">2016-07</time></p>
-        <p class="log-type mono">[EDU]</p>
-        <div class="log-what">
-          <h3>IT Technician diploma <span class="log-org">@ ITT G. Malafarina</span></h3>
-          <p>ECDL Full Standard + IT Security · Cisco IT Essentials.</p>
+      <li class="log__item">
+        <p class="log__when"><time datetime="2011-09">Sep 2011</time> to <time datetime="2016-07">Jul 2016</time></p>
+        <div class="log__what">
+          <h3>IT Technician diploma, <span>ITT G. Malafarina</span></h3>
+          <p>With ECDL Full Standard, IT Security and Cisco IT Essentials.</p>
         </div>
       </li>
     </ol>
+    <p class="stopcode" aria-hidden="true">Stop code: <span>CAREER_LOG_LOADED</span></p>
   </section>
 
-  <section class="sect" id="side" aria-labelledby="side-t">
-    <p class="stop">*** STOP: 0x05 (SIDE_PROCESSES, PEOPLE_FIRST)</p>
-    <h2 id="side-t">Side processes</h2>
-    <dl class="kv side">
-      <div><dt class="mono">2019 → 2025</dt><dd><strong>AURORA Student Association, UniCal.</strong> Vice-president, then president for six years: events, internal organisation, a team to run and a group to represent.</dd></div>
-      <div><dt class="mono">LEAGUE_OF_UNICAL</dt><dd><strong>Co-founder and events organiser.</strong> A community of 100+ members, League of Legends tournaments with 200+ attendees, a Red Bull partnership and Cosenza Comics and Games.</dd></div>
-      <div><dt class="mono">DIMES</dt><dd><strong>Students’ representative</strong> for the Computer Engineering, Modelling, Electronics and Systems department: the link between students and academic boards.</dd></div>
-      <div><dt class="mono">2019 · ERASMUS+</dt><dd><strong>Group leader</strong> of the Italian team in the youth exchange <em>“The Right to Choose – Choose Right!”</em>, plus an English programme in Dublin.</dd></div>
-      <div><dt class="mono">IDLE_TASKS</dt><dd>Inter fan, always. Ireland, Poland, Malta, Bulgaria, Romania, Switzerland, Spain, and planning the next one. Retired from Call of Duty and League; my competitive fix now is Fantacalcio.</dd></div>
-    </dl>
+  <section class="screen" id="people" aria-labelledby="people-title">
+    <h2 id="people-title">Beyond work: building communities</h2>
+    <p class="answer">For six years I have led student groups and gaming communities. It taught me to run a team, organise events for hundreds of people and speak for others.</p>
+    <ul class="people">
+      <li>
+        <h3>AURORA Student Association</h3>
+        <p>Vice-president, then president from 2019 to 2025 at the University of Calabria: events, internal organisation, a team to run and a group to represent.</p>
+      </li>
+      <li>
+        <h3>League of UniCal</h3>
+        <p>Co-founder and events organiser of a community of 100+ members: League of Legends tournaments with 200+ attendees, a Red Bull partnership and Cosenza Comics and Games.</p>
+      </li>
+      <li>
+        <h3>Students’ representative</h3>
+        <p>Elected for the DIMES department (Computer Engineering, Modelling, Electronics and Systems): the link between students and academic boards.</p>
+      </li>
+      <li>
+        <h3>Erasmus+ group leader</h3>
+        <p>Led the Italian group in the youth exchange <cite>The Right to Choose, Choose Right!</cite> in April 2019, and studied English in Dublin.</p>
+      </li>
+      <li>
+        <h3>Off duty</h3>
+        <p>Inter fan, always. I’ve travelled to Ireland, Poland, Malta, Bulgaria, Romania, Switzerland and Spain, and I’m planning the next trip. I retired from Call of Duty and League of Legends; Fantacalcio is my competitive fix now.</p>
+      </li>
+    </ul>
+    <p class="stopcode" aria-hidden="true">Stop code: <span>PEOPLE_FIRST</span></p>
   </section>
 
-  <section class="restart" id="contacts" aria-labelledby="restart-t">
-    <p class="stop">*** STOP: 0xFF (END_OF_REPORT)</p>
-    <h2 id="restart-t" class="restart-title">Your PC will restart in a few seconds.<br/>Or you could just write me.</h2>
-    <p class="restart-mail"><a href="mailto:simonegatto.dev@gmail.com">simonegatto.dev@gmail.com</a></p>
-    <p class="restart-actions">
-      <button class="btn" type="button" data-restart>Restart</button>
-    </p>
-    <p class="restart-links mono">
-      <a href="https://www.linkedin.com/in/simone-gatto23/" rel="noopener" target="_blank">LinkedIn</a>
-      <a href="https://drive.google.com/file/d/1HHSPSjnBYm_25A9JIma63bdTLTbkVdCe/view?usp=sharing" rel="noopener" target="_blank">CV (PDF)</a>
-      <a href="https://doi.org/10.3390/fi18030174" rel="noopener" target="_blank">Paper</a>
-    </p>
-    <blockquote class="restart-quote">“The most useful AI system is the one that still works next month.”</blockquote>
+  <section class="screen restart" id="contact" aria-labelledby="contact-title">
+    <h2 class="restart__title" id="contact-title">Your PC will restart in a few seconds.<br> Or you could just email me.</h2>
+    <address class="restart__address">
+      <a class="restart__mail" href="mailto:simonegatto.dev@gmail.com">simonegatto.dev@gmail.com</a>
+      <span class="restart__links">
+        <a href="https://www.linkedin.com/in/simone-gatto23/" rel="noopener me" target="_blank">LinkedIn</a>
+        <a href="https://github.com/justsimo" rel="noopener me" target="_blank">GitHub</a>
+        <a href="https://drive.google.com/file/d/1HHSPSjnBYm_25A9JIma63bdTLTbkVdCe/view?usp=sharing" rel="noopener" target="_blank">Download CV</a>
+      </span>
+    </address>
+    <blockquote class="restart__quote"><p>“The most useful AI system is the one that still works next month.”</p></blockquote>
+    <p><button class="button" type="button" data-restart>Restart</button></p>
   </section>
+
 </main>
 
-<p class="progress-fixed mono" aria-hidden="true"><span data-progress></span>% complete</p>
+<footer class="foot">
+  <p>© 2026 Simone Gatto. Last updated <time datetime="2026-12-20">20 December 2026</time>. No cards were harmed in the making of this site.</p>
+</footer>
 
-<footer class="foot mono"><p>© 2026 Simone Gatto · Last updated <time datetime="2026-12-20">2026-12-20</time> · No cards were harmed in the making of this site.</p></footer>
-
-<script src="js/bsod.js?v=2" defer></script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "ProfilePage",
-   "@id": "https://justsimo.github.io/#page",
-   "url": "https://justsimo.github.io/",
-   "name": "Simone Gatto, AI/ML Engineer",
-   "inLanguage": "en",
-   "dateModified": "2026-12-20",
-   "mainEntity": {
-    "@id": "https://justsimo.github.io/#person"
-   },
-   "isPartOf": {
-    "@id": "https://justsimo.github.io/#site"
-   }
-  },
-  {
-   "@type": "Person",
-   "@id": "https://justsimo.github.io/#person",
-   "name": "Simone Gatto",
-   "url": "https://justsimo.github.io/",
-   "image": "https://justsimo.github.io/images/avatar.webp",
-   "jobTitle": "Machine Learning Engineer",
-   "description": "AI/ML Engineer building measurable, reliable NLP, RAG and Document AI systems; research on Machine Unlearning and Responsible AI.",
-   "worksFor": {
-    "@type": "Organization",
-    "name": "NTT DATA Italia"
-   },
-   "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "University of Calabria"
-   },
-   "hasCredential": [
-    {
-     "@type": "EducationalOccupationalCredential",
-     "credentialCategory": "degree",
-     "name": "MSc Computer Engineering, Artificial Intelligence & Machine Learning",
-     "recognizedBy": {
-      "@type": "CollegeOrUniversity",
-      "name": "University of Calabria"
-     }
-    }
-   ],
-   "email": "mailto:simonegatto.dev@gmail.com",
-   "sameAs": [
-    "https://www.linkedin.com/in/simone-gatto23/",
-    "https://github.com/justsimo"
-   ],
-   "knowsLanguage": [
-    "it",
-    "en",
-    "es"
-   ],
-   "knowsAbout": [
-    "Natural Language Processing",
-    "Retrieval-Augmented Generation",
-    "Document AI",
-    "Machine Unlearning",
-    "Responsible AI",
-    "Model Evaluation",
-    "Computer Vision",
-    "Agentic AI"
-   ]
-  },
-  {
-   "@type": "ScholarlyArticle",
-   "@id": "https://doi.org/10.3390/fi18030174",
-   "headline": "Machine Unlearning: A Perspective, Taxonomy, and Benchmark Evaluation",
-   "datePublished": "2026",
-   "isPartOf": {
-    "@type": "Periodical",
-    "name": "Future Internet",
-    "publisher": {
-     "@type": "Organization",
-     "name": "MDPI"
-    }
-   },
-   "author": [
-    {
-     "@id": "https://justsimo.github.io/#person"
-    },
-    {
-     "@type": "Person",
-     "name": "Cristian Cosentino"
-    },
-    {
-     "@type": "Person",
-     "name": "Fabrizio Marozzo"
-    },
-    {
-     "@type": "Person",
-     "name": "Pietro Liò"
-    }
-   ],
-   "sameAs": "https://doi.org/10.3390/fi18030174"
-  },
-  {
-   "@type": "WebSite",
-   "@id": "https://justsimo.github.io/#site",
-   "url": "https://justsimo.github.io/",
-   "name": "Simone Gatto",
-   "inLanguage": "en",
-   "publisher": {
-    "@id": "https://justsimo.github.io/#person"
-   }
-  }
- ]
-}
-</script>
+<p class="progress" aria-hidden="true"><span class="pct"></span>% complete</p>
 </body>
 </html>

@@ -1,0 +1,376 @@
+/* Simone Gatto: the portfolio as a Windows 10 stop screen.
+   Direction and rules: website-maker/projects/justsimo/ricostruzione.md
+   One colour, one ink, one type family. Everything else is spacing. */
+
+@layer reset, tokens, base, layout, components, motion, print;
+
+/* ---------- Fonts: Selawik is the open-source Segoe UI, the BSOD typeface. Latin subset, WOFF2. */
+@font-face { font-family: "Selawik"; font-weight: 300; font-display: swap; src: url("../fonts/selawkl.woff2") format("woff2"); }
+@font-face { font-family: "Selawik"; font-weight: 350; font-display: swap; src: url("../fonts/selawksl.woff2") format("woff2"); }
+@font-face { font-family: "Selawik"; font-weight: 600; font-display: swap; src: url("../fonts/selawksb.woff2") format("woff2"); }
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  img, picture { display: block; max-width: 100%; height: auto; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  address, cite { font-style: normal; }
+}
+
+@layer tokens {
+  :root {
+    /* Colour: the Windows 10 stop-screen blue, darkened one step so white text passes WCAG AA (4.77:1). */
+    --blue: #0074cf;
+    --ink: #fff;
+    --rule: rgb(255 255 255 / .4);   /* lines only, never text */
+
+    --font: "Selawik", "Segoe UI", system-ui, sans-serif;
+
+    /* Type scale, fluid between 360 and 1440 px */
+    --t-small: .875rem;
+    --t-body: clamp(1rem, .96rem + .2vw, 1.125rem);
+    --t-lead: clamp(1.25rem, 1.12rem + .6vw, 1.6rem);
+    --t-h3: clamp(1.25rem, 1.15rem + .45vw, 1.5rem);
+    --t-h2: clamp(2rem, 1.5rem + 2.2vw, 3.4rem);
+    --t-h1: clamp(2.2rem, 1.5rem + 3.1vw, 4.2rem);
+    --t-face: clamp(5.5rem, 3.5rem + 7vw, 10rem);
+
+    /* Space: one unit, multiples only */
+    --u: .5rem;
+    --s-1: calc(var(--u) * 1);
+    --s-2: calc(var(--u) * 2);
+    --s-3: calc(var(--u) * 3);
+    --s-4: calc(var(--u) * 4);
+    --s-6: calc(var(--u) * 6);
+    --s-8: calc(var(--u) * 8);
+    --s-12: calc(var(--u) * 12);
+    --s-16: calc(var(--u) * 16);
+
+    /* Layout: the stop screen sits at about 10% from the left edge */
+    --gutter: clamp(1.25rem, 9vw, 10rem);
+    --measure: 62ch;
+    --page: 74rem;
+    --bar-h: 3.5rem;
+
+    /* Motion (Emil: strong ease-out, short) */
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+    --fast: 140ms;
+    --base: 200ms;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--blue);
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--bar-h) + var(--s-2));
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    min-height: 100svh;
+    background: var(--blue);
+    color: var(--ink);
+    font: 350 var(--t-body) / 1.55 var(--font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3 { font-weight: 300; text-wrap: balance; }
+  h2 { font-size: var(--t-h2); line-height: 1.08; letter-spacing: -.01em; }
+  h3 { font-size: var(--t-h3); line-height: 1.25; }
+  p, li, dd { text-wrap: pretty; }
+  strong { font-weight: 600; }
+  em, cite { font-style: italic; }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .22em;
+    transition: text-decoration-thickness var(--fast) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) { a:hover { text-decoration-thickness: 2px; } }
+
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  ::selection { background: var(--ink); color: var(--blue); }
+  [id] { scroll-margin-top: calc(var(--bar-h) + var(--s-2)); }
+}
+
+@layer layout {
+  .screen {
+    padding: var(--s-16) var(--gutter);
+    max-width: calc(var(--page) + 2 * var(--gutter));
+  }
+  .screen > h2 { margin-bottom: var(--s-4); max-width: 30ch; }
+  .flow > * + * { margin-top: var(--s-3); }
+  .answer { font-size: var(--t-lead); font-weight: 300; line-height: 1.4; max-width: 46ch; }
+  .screen > .answer { margin-bottom: var(--s-8); }
+  .screen p { max-width: var(--measure); }
+}
+
+@layer components {
+
+  /* Skip link */
+  .skip {
+    position: absolute; left: var(--s-2); top: -100%;
+    z-index: 30; padding: var(--s-1) var(--s-2);
+    background: var(--ink); color: var(--blue);
+    &:focus { top: var(--s-1); }
+  }
+
+  /* Top bar: quiet, same blue, a rule only once the page moves */
+  .bar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+    height: var(--bar-h);
+    padding-inline: var(--gutter);
+    background: var(--blue);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--base) var(--ease-out);
+    &.is-scrolled { border-bottom-color: var(--rule); }
+  }
+  .bar__name { font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+  .bar__menu {
+    min-height: 44px; padding-inline: var(--s-2);
+    border: 1px solid var(--ink);
+    transition: background-color var(--fast) var(--ease-out), color var(--fast) var(--ease-out);
+    &:active { scale: .97; }
+  }
+
+  /* Phones: native popover menu. Wide screens: the same list, inline. */
+  .menu {
+    inset: var(--bar-h) var(--gutter) auto auto;
+    margin: 0; padding: var(--s-1) 0;
+    min-width: 12rem;
+    background: var(--blue); color: var(--ink);
+    border: 1px solid var(--ink);
+    a { display: block; padding: var(--s-1) var(--s-3); min-height: 44px; line-height: 2; text-decoration: none; }
+    a[aria-current] { text-decoration: underline; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bar__menu:hover { background: var(--ink); color: var(--blue); }
+    .menu a:hover { background: var(--ink); color: var(--blue); }
+  }
+  @media (min-width: 60rem) {
+    .bar__menu { display: none; }
+    .menu {
+      display: flex; position: static; inset: auto;
+      gap: var(--s-3); padding: 0; min-width: 0; border: 0; background: none; overflow: visible;
+      a { padding: 0; min-height: 0; line-height: var(--bar-h); }
+      @media (hover: hover) and (pointer: fine) { a:hover { background: none; color: inherit; text-decoration: underline; } }
+    }
+  }
+
+  /* Buttons: outline at rest, inverted when solid. Inversion is the only accent. */
+  .button {
+    display: inline-flex; align-items: center; min-height: 48px;
+    padding: 0 var(--s-3);
+    border: 1px solid var(--ink);
+    font-weight: 600; text-decoration: none;
+    transition: background-color var(--fast) var(--ease-out), color var(--fast) var(--ease-out), scale var(--fast) var(--ease-out);
+    &:active { scale: .97; }
+  }
+  .button--solid { background: var(--ink); color: var(--blue); }
+  @media (hover: hover) and (pointer: fine) {
+    .button:hover { background: var(--ink); color: var(--blue); }
+    .button--solid:hover { background: transparent; color: var(--ink); }
+  }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+
+  /* Hero: the Windows 10 stop screen, left-aligned, nothing centred */
+  .hero {
+    min-height: calc(100svh - var(--bar-h));
+    display: flex; flex-direction: column; justify-content: center;
+    padding-block: var(--s-8);
+  }
+  .hero__face { font-size: var(--t-face); font-weight: 300; line-height: .9; margin: 0 0 var(--s-3) -.05em; }
+  .hero__title {
+    font-size: var(--t-h1); line-height: 1.1; letter-spacing: -.015em;
+    max-width: 22ch; margin-bottom: var(--s-3);
+    &:focus { outline: none; }
+  }
+  .hero__lead { font-size: var(--t-lead); font-weight: 300; line-height: 1.4; max-width: 48ch; margin-bottom: var(--s-3); }
+  .hero__progress { font-size: var(--t-lead); font-weight: 300; margin-bottom: var(--s-4); }
+  .hero__info { display: flex; gap: var(--s-3); align-items: flex-start; }
+  .hero__info-text { font-size: var(--t-small); max-width: 48ch; }
+  .hero__info-text > * + * { margin-top: var(--s-2); }
+  .hero__info .actions { margin-top: var(--s-3); }
+  .qr { flex: none; display: block; background: var(--ink); padding: 6px; }
+  .qr img { width: 104px; height: 104px; image-rendering: pixelated; }
+  @media (max-width: 34rem) { .qr { display: none; } }
+
+  .pct { font-variant-numeric: tabular-nums; }
+
+  /* Facts: label and value, no rules, just a grid */
+  .facts {
+    display: grid; gap: var(--s-2);
+    margin-top: var(--s-6);
+    & > div { display: grid; grid-template-columns: 9rem 1fr; gap: var(--s-3); }
+    dt { font-weight: 600; }
+  }
+  @container (max-width: 30rem) { .facts > div { grid-template-columns: 1fr; gap: 0; } }
+
+  .facts--tools { margin-top: 0; max-width: 62rem; container-type: inline-size; gap: var(--s-3); }
+  .facts--tools > div { grid-template-columns: 13rem 1fr; }
+
+  /* What I work on */
+  .work {
+    display: grid; gap: var(--s-8);
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 18.75rem);
+    align-items: start;
+  }
+  .work__text { container-type: inline-size; }
+  .portrait img { width: 100%; aspect-ratio: 640 / 799; object-fit: cover; filter: grayscale(1) contrast(1.05); mix-blend-mode: luminosity; }
+  @media (max-width: 56rem) {
+    .work { grid-template-columns: 1fr; }
+    .portrait { max-width: 11rem; order: -1; }
+  }
+
+  /* Research */
+  .paper { container-type: inline-size; max-width: 56rem; }
+  .paper .answer { margin-bottom: var(--s-6); }
+  .paper__title { font-size: clamp(1.6rem, 1.3rem + 1.3vw, 2.4rem); line-height: 1.12; max-width: 26ch; }
+  .paper__title cite { font-style: normal; }
+  .paper__meta { font-size: var(--t-lead); font-weight: 300; line-height: 1.4; }
+  .facts--paper { margin-block: var(--s-6); }
+  .doi { font-size: var(--t-small); }
+  .note { font-size: var(--t-small); margin-top: var(--s-4); }
+
+  /* Projects: a real list of processes, the only place with rules */
+  .procs { border-top: 1px solid var(--ink); container-type: inline-size; }
+  .procs > li { border-bottom: 1px solid var(--rule); }
+  .proc summary {
+    display: grid; grid-template-columns: minmax(0, 1fr) 10rem 1.5rem;
+    gap: var(--s-1) var(--s-3); align-items: baseline;
+    padding: var(--s-3) var(--s-1);
+    list-style: none; cursor: pointer;
+    transition: background-color var(--fast) var(--ease-out), color var(--fast) var(--ease-out);
+    &::-webkit-details-marker { display: none; }
+    &::after { content: "+"; font-size: var(--t-h3); font-weight: 300; line-height: 1; justify-self: end; }
+  }
+  .proc[open] summary { background: var(--ink); color: var(--blue); }
+  .proc[open] summary::after { content: "\2212"; }
+  @media (hover: hover) and (pointer: fine) { .proc summary:hover { background: var(--ink); color: var(--blue); } }
+    .proc__name { grid-column: 1; grid-row: 1; font-weight: 350; }
+  .proc__desc { grid-column: 1; grid-row: 2; font-size: var(--t-small); line-height: 1.5; max-width: 60ch; }
+  .proc__area { grid-column: 2; grid-row: 1; font-size: var(--t-small); }
+  .proc summary::after { grid-column: 3; grid-row: 1; }
+  .proc__body { padding: var(--s-3) var(--s-1) var(--s-4); }
+  .stack { font-size: var(--t-small); }
+  .stack span { font-weight: 600; margin-right: var(--s-1); }
+  @container (max-width: 40rem) {
+    .proc summary { grid-template-columns: minmax(0, 1fr) 1.25rem; }
+    .proc__area { grid-column: 1; grid-row: 3; }
+    .proc summary::after { grid-column: 2; grid-row: 1; }
+  }
+
+  /* Career log */
+  .log { display: grid; gap: var(--s-4); container-type: inline-size; }
+  .log__item { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--s-3); }
+  .log__when { font-variant-numeric: tabular-nums; padding-top: .3em; font-size: var(--t-small); }
+  .log__what h3 { font-weight: 350; margin-bottom: var(--s-1); }
+  .log__what h3 span { font-weight: 300; }
+  .log__what p { font-size: var(--t-small); max-width: 60ch; }
+  @container (max-width: 40rem) { .log__item { grid-template-columns: 1fr; gap: var(--s-1); } }
+
+  /* People */
+  .people { display: grid; gap: var(--s-6) var(--s-8); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); max-width: 62rem; }
+  .people h3 { font-weight: 350; margin-bottom: var(--s-1); }
+  .people p { font-size: var(--t-small); }
+
+  /* Stop code: as on the real stop screen, at the bottom, in the same type */
+  .stopcode { margin-top: var(--s-8); font-size: var(--t-small); }
+  .stopcode span { font-weight: 600; }
+
+  /* Contact: the restart screen */
+  .restart { min-height: calc(100svh - var(--bar-h)); display: flex; flex-direction: column; justify-content: center; gap: var(--s-6); }
+  .restart__title { max-width: none; }
+  .restart__address { display: grid; gap: var(--s-3); }
+  .restart__mail {
+    font-size: clamp(1.5rem, .5rem + 4.4vw, 4.4rem); font-weight: 300; line-height: 1.1;
+    overflow-wrap: anywhere; text-decoration-thickness: 2px;
+  }
+  .restart__links { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
+  .restart__links a { display: inline-block; padding-block: var(--s-1); }
+  .restart__quote { font-size: var(--t-lead); font-weight: 300; max-width: 36ch; }
+
+  /* Fixed "% complete": appears once the hero has scrolled away */
+  .progress {
+    position: fixed; left: var(--gutter); bottom: max(var(--s-2), env(safe-area-inset-bottom));
+    z-index: 10; font-size: var(--t-small); pointer-events: none; opacity: 0;
+    transition: opacity var(--base) var(--ease-out);
+    &.is-visible { opacity: 1; }
+  }
+
+  .foot { padding: var(--s-4) var(--gutter) var(--s-12); font-size: var(--t-small); border-top: 1px solid var(--rule); }
+  .foot p { max-width: var(--measure); }
+}
+
+@layer motion {
+  /* Signature: the browser computes "% complete" from the scroll position. No JS where supported. */
+  @property --pct { syntax: "<integer>"; inherits: true; initial-value: 0; }
+  @keyframes pct { to { --pct: 100; } }
+  @keyframes appear { to { opacity: 1; } }
+
+  @supports (animation-timeline: scroll()) {
+    html { animation: pct 1s linear both; animation-timeline: scroll(root); }
+    .pct { counter-reset: pct var(--pct); }
+    .pct::before { content: counter(pct); }
+    .progress { animation: appear 1s linear both; animation-timeline: scroll(root); animation-range: 70vh 95vh; transition: none; }
+  }
+
+  /* Pages share the face: it travels from index to scan.html and back */
+  @view-transition { navigation: auto; }
+  .hero__face { view-transition-name: face; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The only scroll effect besides the counter: each stop code types itself as it enters */
+    @supports (animation-timeline: view()) {
+      .stopcode {
+        animation: type 1s steps(32, end) both;
+        animation-timeline: view();
+        animation-range: entry 20% entry 100%;
+      }
+      @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+    }
+
+    /* Opening a project: short, from the row it belongs to */
+    .proc[open] .proc__body { animation: open var(--base) var(--ease-out); }
+    @keyframes open { from { opacity: 0; translate: 0 -.25rem; } }
+
+    /* Phone menu */
+    .menu {
+      transition: opacity var(--base) var(--ease-out), translate var(--base) var(--ease-out), display var(--base) allow-discrete, overlay var(--base) allow-discrete;
+      &:popover-open { opacity: 1; translate: 0 0; @starting-style { opacity: 0; translate: 0 -.25rem; } }
+    }
+
+    /* Restart: the old screen is wiped away in bands, the new one starts at 0% */
+    ::view-transition-old(root) { animation: wipe 640ms steps(10, end) both; z-index: 2; }
+    ::view-transition-new(root) { animation: none; }
+    @keyframes wipe { to { clip-path: inset(100% 0 0 0); } }
+    ::view-transition-group(face) { animation-duration: 480ms; animation-timing-function: var(--ease-out); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .proc[open] .proc__body { animation: fade 120ms ease-out; }
+    @keyframes fade { from { opacity: 0; } }
+  }
+}
+
+@layer print {
+  @media print {
+    :root { --blue: #fff; --ink: #000; --rule: #999; }
+    .bar, .skip, .progress, .qr, .hero__face, .hero__progress, .stopcode, [data-restart], .actions .button:not(.button--solid) { display: none !important; }
+    .screen, .hero, .restart { min-height: 0; padding: 1rem 0; }
+    details::details-content { content-visibility: visible; display: block; }
+    .proc summary::after { content: none; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; }
+    .portrait { max-width: 6rem; }
+  }
+}

@@ -1,56 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="robots" content="noindex"/>
-<meta name="theme-color" content="#0074CF"/>
-<title>TALENT_FOUND — Simone Gatto</title>
-<link href="images/favicon.ico" rel="icon" type="image/x-icon"/>
-<link href="css/bsod.css?v=4" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Talent found: Simone Gatto</title>
+<meta name="description" content="The page behind the QR code on Simone Gatto's portfolio.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0074CF">
+<link rel="canonical" href="https://justsimo.github.io/">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/selawkl.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=5">
 <style>
-  .scan{min-height:100svh;padding:calc(var(--s)*8) var(--gutter);display:flex;flex-direction:column;justify-content:center;max-width:calc(820px + 2*var(--gutter))}
-  .scan .smiley{margin-bottom:calc(var(--s)*4)}
-  .diag{list-style:none;border-top:1px solid var(--ink-line);margin-bottom:calc(var(--s)*5);font-size:.875rem}
-  .diag li{display:flex;justify-content:space-between;gap:calc(var(--s)*2);padding:calc(var(--s)*1.25) 0;border-bottom:1px solid var(--ink-line);
-    animation:print 1ms steps(1) both}
-  .diag li:nth-child(1){animation-delay:.10s}.diag li:nth-child(2){animation-delay:.25s}
-  .diag li:nth-child(3){animation-delay:.40s}.diag li:nth-child(4){animation-delay:.55s}.diag li:nth-child(5){animation-delay:.70s}
-  .diag b{font-weight:600}
-  @keyframes print{from{visibility:hidden}to{visibility:visible}}
-  @media (prefers-reduced-motion:reduce){.diag li{animation:none}}
-  .verdict{font:300 var(--step-3)/1.05 var(--font-ui);margin-bottom:calc(var(--s)*3)}
-  .scan p{max-width:52ch}
-  .msg{font-size:var(--step-1);font-weight:300;line-height:1.45;margin-bottom:calc(var(--s)*1.5)}
-  .actions{display:flex;gap:calc(var(--s)*1.5);flex-wrap:wrap;margin:calc(var(--s)*5) 0 calc(var(--s)*6)}
-  .stopcode{font-size:.8125rem;letter-spacing:.04em;margin-bottom:calc(var(--s)*1.5)}
+  @layer components {
+    .scan { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+    .diag { display: grid; gap: var(--s-1); margin-block: var(--s-4) var(--s-6); max-width: 30rem; font-variant-numeric: tabular-nums; }
+    .diag div { display: flex; justify-content: space-between; gap: var(--s-3); }
+    .diag dd { font-weight: 600; }
+  }
+  @layer motion {
+    @media (prefers-reduced-motion: no-preference) {
+      .diag div { animation: show 1ms steps(1) both; animation-delay: calc(sibling-index() * 140ms); }
+      @keyframes show { from { visibility: hidden; } }
+    }
+  }
 </style>
 </head>
 <body>
-<main class="scan">
-  <p class="stop">*** STOP: 0x5C4N (QR_RECOVERY_MODE)</p>
-  <p class="smiley" aria-hidden="true">:)</p>
-
-  <ol class="diag mono" aria-label="System diagnostic log">
-    <li><span>QR_CODE_SCANNED</span><b>TRUE</b></li>
-    <li><span>SOURCE_IDENTIFIED</span><b>CURIOUS_HUMAN</b></li>
-    <li><span>AI_ML_ENGINEER_REQUIRED</span><b>LIKELY</b></li>
-    <li><span>PROFILE_MATCH_SCORE</span><b>98.7%</b></li>
-    <li><span>RECOMMENDED_ACTION</span><b>SEE_BELOW</b></li>
-  </ol>
-
-  <h1 class="verdict">TALENT_FOUND</h1>
-  <p class="msg">You scanned this because you need someone who builds AI systems that actually work in production.</p>
-  <p class="msg">Good news: the error was on your end. You hadn’t hired me yet.</p>
-
+<main class="screen scan" id="main">
+  <p class="hero__face" aria-hidden="true">:)</p>
+  <h1 class="hero__title">Talent found.</h1>
+  <dl class="diag">
+    <div><dt>QR code scanned</dt><dd>Yes</dd></div>
+    <div><dt>Source</dt><dd>Curious human</dd></div>
+    <div><dt>AI/ML engineer needed</dt><dd>Likely</dd></div>
+    <div><dt>Recommended action</dt><dd>See below</dd></div>
+  </dl>
+  <p class="hero__lead">You scanned this because you need someone who builds AI systems that actually work in production. Good news: the error was on your end. You hadn’t hired me yet.</p>
   <p class="actions">
-    <a class="btn invert" href="mailto:simonegatto.dev@gmail.com">Write me</a>
-    <a class="btn" href="https://drive.google.com/file/d/1HHSPSjnBYm_25A9JIma63bdTLTbkVdCe/view?usp=sharing" target="_blank" rel="noopener">Download CV</a>
-    <a class="btn" href="https://www.linkedin.com/in/simone-gatto23/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="button button--solid" href="mailto:simonegatto.dev@gmail.com">Email me</a>
+    <a class="button" href="https://drive.google.com/file/d/1HHSPSjnBYm_25A9JIma63bdTLTbkVdCe/view?usp=sharing" target="_blank" rel="noopener">Download CV</a>
+    <a class="button" href="https://www.linkedin.com/in/simone-gatto23/" target="_blank" rel="noopener">LinkedIn</a>
   </p>
-
-  <p class="stopcode mono">Stop code: PORTFOLIO_REVIEWED_OFFER_PENDING</p>
-  <p><a href="index.html">← Back to the full report</a></p>
+  <p class="stopcode">Stop code: <span>PORTFOLIO_REVIEWED_OFFER_PENDING</span></p>
+  <p class="stopcode"><a href="./">Back to the full report</a></p>
 </main>
 </body>
 </html>

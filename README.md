@@ -32,9 +32,6 @@
 - [Research](#-research)
 - [Site Tech Stack](#-site-tech-stack)
 - [Repository Structure](#-repository-structure)
-- [Run Locally](#-run-locally)
-- [Deploy on GitHub Pages](#-deploy-on-github-pages)
-- [Maintenance Notes](#-maintenance-notes)
 - [Contact](#-contact)
 - [License](#-license)
 - [Acknowledgements](#-acknowledgements)
@@ -57,29 +54,25 @@ The visual identity takes inspiration from the Windows BSOD — a deliberately p
 | Section | Content |
 |---|---|
 | **Hero** | BSOD-inspired introduction with identity statement and QR code |
-| **About Me** | Professional profile, values, languages and CTAs |
+| **What I work on** | Professional profile, current focus, languages, portrait |
 | **Research** | Peer-reviewed publication on Machine Unlearning (MDPI, 2026) |
-| **Projects** | 8 selected projects across ML, NLP, CV, distributed systems and web |
-| **Tech Stack** | Languages, AI/ML tools, NLP/GenAI, CV, Dev Tools, Backend/Data |
-| **Education** | Degrees, thesis, language certification |
-| **Work Experience** | Professional roles, internship and volunteering |
-| **Additional Experiences** | Leadership, student associations, Erasmus+ and community building |
-| **Contacts** | Closing quote and email CTA |
+| **Projects** | 8 projects across ML, NLP, CV, distributed systems and web, as an exclusive accordion |
+| **Tools** | Languages, ML, NLP/GenAI, CV, backend and workflow tools |
+| **Career and education** | One reverse-chronological log of work and studies |
+| **Beyond work** | Leadership, student associations, Erasmus+, community building |
+| **Contact** | The "restart" screen: email, LinkedIn, GitHub, CV, and a Restart button |
 
 ---
 
 ## ✨ Features
 
-- **BSOD-inspired hero** with parodic structure faithful to the Windows error screen.
-- **Single-page responsive layout** — mobile, tablet and desktop.
-- **Fixed floating navbar** with glass-morphism effect, hamburger-to-X animation and smooth scroll to section headings with precise offset.
-- **Scroll animations** via AOS, hero animated on load via CSS keyframes (no scroll dependency).
-- **Project cards** with curated hard skill chips and a "+N altre" expand/collapse for long lists.
-- **Research card** with journal citation, author list and DOI link.
-- **Tech Stack** organized by category, tools only (no concepts or datasets).
-- **Reduced-motion support** for users who prefer fewer animations.
-- **SEO and social sharing** — meta description, Open Graph, Twitter cards and JSON-LD structured data.
-- **GitHub Pages ready** with no build step.
+- **Faithful Windows 10 stop screen**: one blue, white ink, Selawik (the open-source Segoe UI), left-aligned like the real thing.
+- **"% complete" tied to the scroll**, computed by CSS where supported.
+- **Stop codes** close every section and type themselves in as they enter the screen.
+- **Restart** button that wipes the screen in bands with a View Transition and starts again from 0%.
+- **Phone menu** with the native Popover API; **print stylesheet** for a paper copy.
+- **Accessible**: skip link, visible focus, 44 px touch targets, reduced-motion support, WCAG AA contrast.
+- **Findable**: answer-first sections, descriptive headings, JSON-LD, sitemap and robots for search and AI crawlers.
 
 ---
 
@@ -94,16 +87,20 @@ Future Internet — MDPI, 2026
 
 ## 🛠️ Site Tech Stack
 
-A static page with no framework, no build step and no external libraries.
+A static site with no framework, no build step and no libraries: the file you edit is the file GitHub Pages serves.
 
 | Layer | Technology |
 |---|---|
-| Structure | HTML5 (semantic), native `<details>` for the project table |
-| Styling | `css/bsod.css`: one blue, one ink colour, two fonts, zero radius, zero shadows |
-| Motion | Native only: scroll-driven animations (`animation-timeline`), `@property` counter, View Transitions (Restart button, index ↔ scan page). Everything is off with `prefers-reduced-motion` and the page stays complete without support. |
-| Behaviour | `js/bsod.js`: fallback counter, active nav state, Restart transition |
-| SEO / GEO / AEO | All content in the served HTML, JSON-LD `@graph` (ProfilePage, Person, ScholarlyArticle, WebSite), `robots.txt` (AI search crawlers allowed), `sitemap.xml`, visible "Last updated" |
-| Fonts | Selawik (open-source Segoe UI metric-compatible, SIL OFL 1.1, self-hosted) + system monospace |
+| Structure | Semantic HTML: one `h1`, descriptive `h2`s, `<details name>` exclusive accordion for projects, `<address>` for contact |
+| Styling | `css/site.css` with cascade layers (`reset, tokens, base, layout, components, motion, print`), native nesting, container queries, print stylesheet |
+| Navigation | Native Popover API menu on phones, inline links on wide screens |
+| Motion | Native only: scroll-driven `% complete` counter (`animation-timeline: scroll()` + `@property`), stop codes typed with `view()`, View Transitions for Restart and between pages. Off with `prefers-reduced-motion`; the page is complete without support |
+| Behaviour | `js/site.js` ES module (~60 lines): fallback counter, current section, menu close, Restart |
+| Fonts | Selawik (open-source Segoe UI, SIL OFL 1.1), latin subset, WOFF2, 3 weights, ~10 KB each |
+| Images | Portrait in AVIF and WebP at 320 and 640 px; QR as a 2 KB 1-bit PNG |
+| SEO / GEO / AEO | All content in the served HTML, JSON-LD `@graph` (ProfilePage, Person, ScholarlyArticle, WebSite), `robots.txt` (AI search crawlers allowed), `sitemap.xml`, custom `404.html` |
+
+Checked with Lighthouse (100 in all five categories, mobile and desktop), axe-core, html-validate, stylelint, Impeccable and Taste.
 
 ---
 
@@ -111,14 +108,15 @@ A static page with no framework, no build step and no external libraries.
 
 ```text
 .
-├── index.html     # Main page
-├── scan.html      # QR recovery page
-├── robots.txt     # crawlers, incl. AI search bots
-├── sitemap.xml
-├── css/bsod.css   # Styles and design tokens
-├── js/bsod.js     # Scroll progress counter, nav state
-├── fonts/         # Selawik web fonts
-└── images/        # Avatar, QR code, favicon, OG cover
+├── index.html       # The portfolio
+├── scan.html        # Page behind the QR code (noindex)
+├── 404.html         # Not found, in the same style
+├── css/site.css     # All styles, in cascade layers
+├── js/site.js       # Progressive enhancement only
+├── fonts/           # Selawik WOFF2 subsets
+├── images/          # Portrait, QR, icons, social card
+├── robots.txt
+└── sitemap.xml
 ```
 
 ---
