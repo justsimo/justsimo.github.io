@@ -66,6 +66,7 @@
     background: var(--blue);
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--bar-h) + var(--s-2));
+    scroll-padding-bottom: var(--s-6);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -218,6 +219,7 @@
 
   .facts--tools { margin-top: 0; max-width: 62rem; container-type: inline-size; gap: var(--s-3); }
   .facts--tools > div { grid-template-columns: 13rem 1fr; }
+  @container (max-width: 36rem) { .facts--tools > div { grid-template-columns: 1fr; gap: 0; } }
 
   /* What I work on */
   .work {
@@ -302,8 +304,10 @@
 
   /* Fixed "% complete": appears once the hero has scrolled away */
   .progress {
-    position: fixed; left: var(--gutter); bottom: max(var(--s-2), env(safe-area-inset-bottom));
-    z-index: 10; font-size: var(--t-small); pointer-events: none; opacity: 0;
+    /* A status strip, not floating text: it must never sit on top of content */
+    position: fixed; inset-inline: 0; bottom: 0;
+    padding: var(--s-1) var(--gutter) max(var(--s-1), env(safe-area-inset-bottom));
+    background: var(--blue); z-index: 10; font-size: var(--t-small); pointer-events: none; opacity: 0;
     transition: opacity var(--base) var(--ease-out);
     &.is-visible { opacity: 1; }
   }
