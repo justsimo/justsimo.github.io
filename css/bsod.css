@@ -1,0 +1,92 @@
+/* BSOD — design tokens (vedi direction.md) */
+@font-face{font-family:"Selawik";font-weight:300;src:url(../fonts/selawkl.woff) format("woff");font-display:swap}
+@font-face{font-family:"Selawik";font-weight:350;src:url(../fonts/selawksl.woff) format("woff");font-display:swap}
+@font-face{font-family:"Selawik";font-weight:400;src:url(../fonts/selawk.woff) format("woff");font-display:swap}
+@font-face{font-family:"Selawik";font-weight:600;src:url(../fonts/selawksb.woff) format("woff");font-display:swap}
+
+:root{
+  --blue:#0078D7;
+  --ink:#fff;
+  --ink-line:rgba(255,255,255,.35);
+  --font-ui:"Selawik","Segoe UI",system-ui,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Mono",Consolas,"Lucida Console",monospace;
+  --s:8px;
+  --gutter:clamp(24px,10vw,160px);   /* margine sinistro della BSOD originale */
+  --ease:cubic-bezier(.2,0,0,1);
+  --duration:160ms;
+  --step-0:clamp(1rem,.95rem + .25vw,1.125rem);
+  --step-1:clamp(1.25rem,1.1rem + .7vw,1.6875rem);
+  --step-2:clamp(1.6rem,1.3rem + 1.4vw,2.5rem);
+  --step-3:clamp(2.2rem,1.6rem + 2.8vw,3.8rem);
+  --step-smile:clamp(5rem,3rem + 6.5vw,9.5rem);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--s)*10)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--blue);color:var(--ink);font:350 var(--step-0)/1.55 var(--font-ui);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--ink);color:var(--blue)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.mono{font-family:var(--font-mono)}
+strong{font-weight:600}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--blue);padding:var(--s) calc(var(--s)*2);z-index:20}
+.skip:focus{left:var(--s)}
+
+/* Inversione = unico accento */
+.invert{background:var(--ink);color:var(--blue)}
+
+/* Barra superiore */
+.bar{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;gap:calc(var(--s)*4);
+  padding:calc(var(--s)*1.5) var(--gutter);background:var(--blue);
+  font:400 .8125rem/1 var(--font-mono);letter-spacing:.04em;text-transform:uppercase;
+  border-bottom:1px solid transparent;transition:border-color var(--duration) var(--ease)}
+.bar.is-scrolled{border-bottom-color:var(--ink-line)}
+.bar-id{text-decoration:none;font-weight:600}
+.bar nav{margin-left:auto}
+.bar-nav{display:flex;gap:calc(var(--s)*3);list-style:none}
+.bar-nav a{text-decoration:none;padding:6px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat;
+  transition:background-size var(--duration) var(--ease)}
+.bar-nav a:hover,.bar-nav a[aria-current]{background-size:100% 1px}
+.bar-nav span{opacity:.75;margin-right:4px}
+.bar-cta{text-decoration:none;padding:8px 14px}
+@media (max-width:860px){.bar nav{display:none}.bar-cta{margin-left:auto}}
+
+/* Hero: stessa composizione della BSOD di Windows 10 */
+.hero{min-height:100svh;padding:calc(var(--s)*11) var(--gutter) calc(var(--s)*6);
+  display:flex;flex-direction:column;justify-content:center;max-width:calc(1100px + 2*var(--gutter))}
+.smiley{font:300 var(--step-smile)/.9 var(--font-ui);letter-spacing:-.02em;margin-bottom:calc(var(--s)*3);margin-left:-.06em}
+.hero-title{font:300 var(--step-3)/1.1 var(--font-ui);max-width:24ch;text-wrap:balance;margin-bottom:calc(var(--s)*3)}
+.hero-lead{font-size:var(--step-1);font-weight:300;line-height:1.45;max-width:52ch;margin-bottom:calc(var(--s)*3)}
+.hero-progress{font-size:var(--step-1);font-weight:300;margin-bottom:calc(var(--s)*4);font-variant-numeric:tabular-nums}
+.hero-meta{display:flex;gap:calc(var(--s)*3);align-items:flex-start}
+.qr{flex:none;background:var(--ink);padding:6px;transition:transform var(--duration) var(--ease)}
+.qr:hover{transform:translateY(-2px)}
+.qr img{width:100px;height:100px}
+.hero-meta-text{font-size:.9375rem;line-height:1.5;max-width:52ch}
+.hero-meta-text p+p{margin-top:calc(var(--s)*1.5)}
+.hero-actions{display:flex;gap:calc(var(--s)*1.5);flex-wrap:wrap;margin-top:calc(var(--s)*3)!important}
+.btn{display:inline-block;font:400 .875rem/1 var(--font-mono);letter-spacing:.04em;text-transform:uppercase;
+  text-decoration:none;padding:14px 20px;border:1px solid var(--ink);
+  transition:background-color var(--duration) var(--ease),color var(--duration) var(--ease)}
+.btn:not(.invert):hover{background:var(--ink);color:var(--blue)}
+.btn.invert:hover{background:transparent;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+@media (max-width:520px){.hero-meta{flex-direction:column}.qr{display:none}}
+
+/* Sezioni */
+.sect{padding:calc(var(--s)*14) var(--gutter);border-top:1px solid var(--ink-line);max-width:calc(1100px + 2*var(--gutter))}
+.stop{font:400 .8125rem/1.4 var(--font-mono);letter-spacing:.02em;margin-bottom:calc(var(--s)*2);word-break:break-word}
+.sect h2{font:300 var(--step-3)/1.05 var(--font-ui);letter-spacing:-.01em}
+.wip{margin-top:calc(var(--s)*3);font-size:.875rem}
+
+/* Contatore % fisso: la mossa firma */
+.progress-fixed{position:fixed;left:var(--gutter);bottom:calc(var(--s)*2);font-size:.8125rem;
+  font-variant-numeric:tabular-nums;letter-spacing:.04em;text-transform:uppercase;opacity:0;
+  transition:opacity var(--duration) var(--ease);pointer-events:none}
+.progress-fixed.is-visible{opacity:1}
+.bar a{white-space:nowrap}
+@media (max-width:1200px){.bar-nav span{display:none}.bar-nav{gap:calc(var(--s)*2.5)}}
