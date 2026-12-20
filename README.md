@@ -96,7 +96,7 @@ A static site with no framework, no build step and no libraries: the file you ed
 | Navigation | Native Popover API menu on phones, inline links on wide screens |
 | Motion | Native only: scroll-driven `% complete` counter (`animation-timeline: scroll()` + `@property`), stop codes typed with `view()`, View Transitions for Restart and between pages. Off with `prefers-reduced-motion`; the page is complete without support |
 | Behaviour | `js/site.js` ES module (~60 lines): fallback counter, current section, menu close, Restart |
-| Fonts | Selawik (open-source Segoe UI, SIL OFL 1.1), latin subset, WOFF2, 3 weights, ~10 KB each |
+| Fonts | Stopcode Sans: a renamed latin subset of Selawik (open-source Segoe UI, SIL OFL 1.1, see `fonts/OFL.txt`), WOFF2, 3 weights, ~10 KB each |
 | Images | Portrait in AVIF and WebP at 320 and 640 px; QR as a 2 KB 1-bit PNG |
 | SEO / GEO / AEO | All content in the served HTML, JSON-LD `@graph` (ProfilePage, Person, ScholarlyArticle, WebSite), `robots.txt` (AI search crawlers allowed), `sitemap.xml`, custom `404.html` |
 
@@ -113,7 +113,7 @@ Checked with Lighthouse (100 in all five categories, mobile and desktop), axe-co
 ├── 404.html         # Not found, in the same style
 ├── css/site.css     # All styles, in cascade layers
 ├── js/site.js       # Progressive enhancement only
-├── fonts/           # Selawik WOFF2 subsets
+├── fonts/           # Selawik subsets (renamed Stopcode Sans) + OFL.txt
 ├── images/          # Portrait, QR, icons, social card
 ├── robots.txt
 └── sitemap.xml

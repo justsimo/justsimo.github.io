@@ -4,10 +4,10 @@
 
 @layer reset, tokens, base, layout, components, motion, print;
 
-/* ---------- Fonts: Selawik is the open-source Segoe UI, the BSOD typeface. Latin subset, WOFF2. */
-@font-face { font-family: "Selawik"; font-weight: 300; font-display: swap; src: url("../fonts/selawkl.woff2") format("woff2"); }
-@font-face { font-family: "Selawik"; font-weight: 350; font-display: swap; src: url("../fonts/selawksl.woff2") format("woff2"); }
-@font-face { font-family: "Selawik"; font-weight: 600; font-display: swap; src: url("../fonts/selawksb.woff2") format("woff2"); }
+/* ---------- Fonts: a latin subset of Selawik (the open-source Segoe UI, SIL OFL 1.1). Renamed "Stopcode Sans" because the OFL reserves the name Selawik for unmodified copies. See fonts/OFL.txt */
+@font-face { font-family: "Stopcode Sans"; font-weight: 300; font-display: swap; src: url("../fonts/selawkl.woff2") format("woff2"); }
+@font-face { font-family: "Stopcode Sans"; font-weight: 350; font-display: swap; src: url("../fonts/selawksl.woff2") format("woff2"); }
+@font-face { font-family: "Stopcode Sans"; font-weight: 600; font-display: swap; src: url("../fonts/selawksb.woff2") format("woff2"); }
 
 @layer reset {
   *, *::before, *::after { box-sizing: border-box; }
@@ -25,7 +25,7 @@
     --ink: #fff;
     --rule: rgb(255 255 255 / .4);   /* lines only, never text */
 
-    --font: "Selawik", "Segoe UI", system-ui, sans-serif;
+    --font: "Stopcode Sans", "Segoe UI", system-ui, sans-serif;
 
     /* Type scale, fluid between 360 and 1440 px */
     --t-small: .875rem;
