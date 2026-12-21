@@ -7,7 +7,7 @@
 <title>Simone Gatto, Machine Learning Engineer at NTT DATA Gov &amp; Tech</title>
 <meta name="description" content="Simone Gatto is a Machine Learning Engineer at NTT DATA Gov &amp; Tech building NLP, RAG and Document AI pipelines, with published research on Machine Unlearning.">
 <link rel="canonical" href="https://justsimo.github.io/">
-<meta name="theme-color" content="#0065B4">
+<meta name="theme-color" content="#06090f">
 <meta name="author" content="Simone Gatto">
 
 <meta property="og:type" content="profile">
@@ -74,7 +74,7 @@
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="strip">
+<header class="hud">
   <a class="name" href="index.html">Simone Gatto</a>
   <button class="menu-btn" type="button" popovertarget="menu" aria-label="Open the section menu">Menu</button>
   <nav aria-label="Sections">
@@ -87,160 +87,168 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
-  <span class="pc" aria-hidden="true"></span>
-  <span class="line" aria-hidden="true"></span>
+  <p class="phase" aria-hidden="true"><b data-ph>01</b> / 08 · <span data-phn>Boot</span></p>
+  <p class="pc" aria-hidden="true"><i></i><span></span></p>
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="screen">
-      <div class="wrap">
-        <p class="smile" aria-hidden="true">:)</p>
-        <h1 id="hero-title">AI systems that still work next month.</h1>
-        <p class="intro">Your PC ran into Simone Gatto's website. Nothing is broken: I'm a Machine Learning Engineer at NTT&nbsp;DATA Gov&nbsp;&amp;&nbsp;Tech, building NLP, RAG and Document AI pipelines that stay measurable and reliable in production.</p>
-        <p class="actions">
-          <a class="btn" href="mailto:simonegatto.dev@gmail.com">Write me</a>
-          <a class="plain" href="cv.pdf" type="application/pdf">Download CV<span class="visually-hidden"> (PDF, 280 KB)</span></a>
-        </p>
-        <div class="stop">
-          <a class="qr" href="scan.html"><img src="images/qr-code.svg" width="96" height="96" alt="QR code that opens the hiring page"></a>
-          <p><span class="boot-n" aria-hidden="true"></span>If you need to hire an engineer, give them this info:<br>Stop code: <strong>SCAN_IT</strong></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="now" class="sec now first" aria-labelledby="now-title">
-    <div class="wrap split">
-      <div class="head">
-        <p class="code" data-decode>WORK_IN_PRODUCTION</p>
-        <h2 id="now-title">What I'm building now</h2>
-      </div>
-      <div class="prose">
-        <p class="lede">Since January 2026 I've been a Machine Learning Engineer at NTT&nbsp;DATA Gov&nbsp;&amp;&nbsp;Tech, where I build NLP, RAG and Document AI pipelines for public-sector use cases.</p>
-        <p>I take them from experimental prototypes to production-ready systems. The work covers model evaluation, agentic patterns and integration with search and retrieval infrastructure, and what I check first is whether a system is reliable and measurable under real deployment conditions.</p>
-        <p>I'm also studying how agentic AI (multi-step reasoning, tool use, orchestration) changes what production systems can do, and I follow the Machine Unlearning research closely.</p>
-        <p class="tools"><span>Tools I work with:</span> Python, PyTorch, Hugging Face Transformers, LlamaIndex, sentence-transformers, Docling, FastAPI, Pydantic, ElasticSearch, OpenSearch.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="research" class="sec research" aria-labelledby="research-title">
-    <div class="forget">
-      <div class="stage wrap">
-        <p class="code" data-decode>PAPER_PUBLISHED</p>
-        <h2 id="research-title">Teaching models to forget</h2>
-        <figure class="paper">
-          <blockquote cite="https://doi.org/10.3390/fi18030174">
-            <p><span style="--i:0">Machine</span> <span style="--i:1">Unlearning:</span> <span style="--i:2">A</span> <span style="--i:3">Perspective,</span> <span style="--i:4">Taxonomy,</span> <span style="--i:5">and</span> <span style="--i:6">Benchmark</span> <span style="--i:7">Evaluation</span></p>
-          </blockquote>
-          <figcaption><strong>Simone Gatto</strong>, Cristian Cosentino, Fabrizio Marozzo, Pietro Liò. <cite>Future Internet</cite> (MDPI), 2026.</figcaption>
-        </figure>
-        <p class="state" aria-hidden="true"><span class="a">Unlearning in progress: forgetting the data it shouldn't keep…</span><span class="b">Forgotten what it should. Kept what it knows.</span></p>
-      </div>
-    </div>
-    <div class="wrap split under">
-      <p>I study Machine Unlearning: making a trained model forget specific data while keeping what it knows. It matters for privacy, and for fixing a model that learned from data it shouldn't have. The paper proposes a taxonomy of unlearning methods and a benchmark for supervised NLP, comparing retraining, SISA and approximate unlearning on DistilBERT and AG News across utility, forgetting, privacy and efficiency. It grew out of my Master's thesis, <cite>Erasing Data Influence: Machine Unlearning for Privacy in Machine Learning Models</cite> (University of Calabria, 2025).</p>
-      <p class="actions"><a class="btn btn-blue" href="https://doi.org/10.3390/fi18030174">Read the paper<span class="visually-hidden">: doi 10.3390/fi18030174</span></a> <a class="plain" href="https://orcid.org/0009-0000-1346-9826">ORCID profile</a></p>
-    </div>
-  </section>
-
-  <section id="work" class="sec work" aria-labelledby="work-title">
-    <div class="wrap">
-      <p class="code" data-decode>SELECTED_BUILDS</p>
-      <h2 id="work-title">Selected projects</h2>
-      <p class="lede narrow">University and personal projects, picked to show three different problems: reasoning, language and vision.</p>
-      <ul class="cases">
-        <li>
-          <h3>Can a Transformer learn the greatest common divisor?</h3>
-          <p>A research project framing GCD as a sequence-to-sequence task. I designed tokenisation schemes across several number bases, compared uniform and log-uniform training distributions, and measured accuracy, grokking and out-of-distribution generalisation on natural and stratified test sets.</p>
-          <p class="tools">Transformers, synthetic data, grokking analysis</p>
-        </li>
-        <li>
-          <h3>What did Twitter feel about COP26 and COP27?</h3>
-          <p>Sentiment analysis of climate conversations with lexicon and transformer models. I harmonised several datasets, extracted time and place signals, compared VADER with Twitter-RoBERTa and used regression to read how sentiment moved over time.</p>
-          <p class="tools">NLP, VADER, Twitter-RoBERTa, time series</p>
-        </li>
-        <li>
-          <h3>Finding power lines from the air</h3>
-          <p>Detection and segmentation of power cables and towers in aerial images with YOLOv9-e on the TTPLA dataset. I built the data pipeline (resizing, flips, crops, rotations, shear), trained on Kaggle and tuned hyperparameters with Optuna for mAP50.</p>
-          <p class="tools">Computer vision, YOLOv9-e, Optuna</p>
-        </li>
-      </ul>
-      <h3 class="more-title">More projects</h3>
-      <dl class="more">
-        <div><dt>xG shot classifier</dt><dd>Three-class shot outcome (no goal, on target, goal) from Expected Goals data of the Top-5 European leagues, 2017/18. Voting, MLP, XGBoost and Random Forest with grid search.</dd></div>
-        <div><dt>Distributed leader election</dt><dd>Fault-tolerant coordinator on Apache ZooKeeper: Java clients with ephemeral sequential znodes and predecessor watchers, crash tests with Docker Compose.</dd></div>
-        <div><dt>Low-level FSS optimisation</dt><dd>Fish School Search in C and x86 Assembly with SSE and AVX paths, loop unrolling, cache-friendly memory access and OpenMP.</dd></div>
-        <div><dt>YourBestWinery</dt><dd>Requirements with GOREM and a Purchase microservice in Spring with REST and OAuth2/Keycloak, for a B2C and B2B wine sales platform.</dd></div>
-        <div><dt>Beach resort reservations</dt><dd>Full-stack booking platform: availability, bookings and a user dashboard with JSF/PrimeFaces, EJB and Hibernate/JPA on WildFly.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="path" class="sec path" aria-labelledby="path-title">
-    <div class="wrap">
-      <p class="code" data-decode>RUNTIME_LOG</p>
-      <h2 id="path-title">Work and education</h2>
-      <table class="log">
-        <caption class="visually-hidden">Work and education, most recent first</caption>
-        <thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Where</th></tr></thead>
-        <tbody>
-          <tr><td>01/2026 – now</td><th scope="row">Machine Learning Engineer</th><td>NTT DATA Gov &amp; Tech</td></tr>
-          <tr><td>09/2021 – 12/2025</td><th scope="row">MSc Computer Engineering, AI and Machine Learning</th><td>University of Calabria</td></tr>
-          <tr><td>06/2023 – 06/2024</td><th scope="row">University tutor</th><td>University of Calabria</td></tr>
-          <tr><td>12/2022 – 12/2023</td><th scope="row">Digital Civil Service volunteer, Cohesion and Digital Inclusion Helpdesk</th><td>Department for Digital Transformation</td></tr>
-          <tr><td>02/2021 – 07/2021</td><th scope="row">Web developer intern (WordPress, WooCommerce)</th><td>Fisima</td></tr>
-          <tr><td>05/2020 – 05/2021</td><th scope="row">Full Stack Development diploma</th><td>Start2Impact</td></tr>
-          <tr><td>09/2016 – 04/2021</td><th scope="row">BSc Computer Engineering, thesis on a virtual environmental sensor for speech recognition with Node-RED</th><td>University of Calabria</td></tr>
-          <tr><td>09/2014</td><th scope="row">English B2 with Merit, Trinity GESE Grade 7</th><td>Alpha College, Dublin</td></tr>
-          <tr><td>09/2011 – 07/2016</td><th scope="row">IT Technician diploma, ECDL Full Standard, Cisco IT Essentials</th><td>ITT G. Malafarina</td></tr>
-        </tbody>
-      </table>
-      <p class="tools">Languages: Italian (native), English (B2), Spanish (A2).</p>
-    </div>
-  </section>
-
-  <section id="outside" class="sec outside" aria-labelledby="outside-title">
-    <div class="wrap split">
-      <div>
-        <p class="code" data-decode>OFFLINE_PROCESSES</p>
-        <h2 id="outside-title">Outside the code</h2>
-        <p class="lede">Most of what I know about teams I learned running student communities.</p>
-        <ul class="facts">
-          <li>Co-founded <strong>League of UniCal</strong>, a university esports community of 100+ members. I organised League of Legends tournaments with 200+ attendees and a Red Bull partnership, and we took part in Cosenza Comics and Games.</li>
-          <li>Vice-president, then president of the <strong>AURORA Student Association</strong> at UniCal, 2019–2025.</li>
-          <li>Elected students' representative for the DIMES department.</li>
-          <li>Led the Italian group at the Erasmus+ youth exchange <cite>The Right to Choose – Choose Right!</cite> (April 2019).</li>
-          <li>Inter fan. I've travelled in Ireland, Poland, Malta, Bulgaria, Romania, Switzerland and Spain. Fantacalcio has replaced competitive gaming.</li>
-        </ul>
-      </div>
-      <figure class="portrait">
-        <!-- SLOT ritratto: Ritratto di Simone, taglio 4:5, sfondo neutro -->
-        <picture data-slot="ritratto">
-          <source type="image/avif" srcset="media/out/ritratto-320.avif 320w, media/out/ritratto-480.avif 480w, media/out/ritratto-640.avif 640w, media/out/ritratto-960.avif 960w" sizes="(min-width: 56rem) 22rem, 70vw">
-          <source type="image/webp" srcset="media/out/ritratto-320.webp 320w, media/out/ritratto-480.webp 480w, media/out/ritratto-640.webp 640w, media/out/ritratto-960.webp 960w" sizes="(min-width: 56rem) 22rem, 70vw">
-          <img src="media/out/ritratto-960.jpg" srcset="media/out/ritratto-320.jpg 320w, media/out/ritratto-480.jpg 480w, media/out/ritratto-640.jpg 640w, media/out/ritratto-960.jpg 960w" sizes="(min-width: 56rem) 22rem, 70vw" width="960" height="1200" alt="Simone Gatto" loading="lazy" decoding="async">
-        </picture>
-      </figure>
-    </div>
-  </section>
-
-  <section id="contact" class="screen contact reopen" aria-labelledby="contact-title">
-    <div class="wrap">
-      <p class="code" data-decode>READY_TO_TALK</p>
-      <p class="done">100% complete</p>
-      <h2 id="contact-title">The most useful AI system is the one that still works next month.</h2>
-      <p class="intro">If you're building one, write to me.</p>
+<section class="hero" aria-labelledby="hero-title" data-phase="01|Boot">
+  <div class="pin"><div class="wrap grid">
+    <div class="copy">
+      <h1 id="hero-title"><span class="w" style="--i:0">AI</span> <span class="w" style="--i:1">systems</span> <span class="w" style="--i:2">that</span> <span class="w" style="--i:3">still</span> <span class="w" style="--i:4">work</span> <span class="bug" aria-hidden="true">on demo day</span> <span class="fix">next month.</span></h1>
+      <p class="intro">Your PC ran into Simone Gatto's website. Nothing is broken: I'm a Machine Learning Engineer at NTT&nbsp;DATA Gov&nbsp;&amp;&nbsp;Tech, building NLP, RAG and Document AI pipelines that stay measurable and reliable in production.</p>
       <p class="actions">
-        <a class="btn" href="mailto:simonegatto.dev@gmail.com">simonegatto.dev@gmail.com</a>
-        <a class="plain" href="https://www.linkedin.com/in/simone-gatto23/">LinkedIn</a>
-        <a class="plain" href="https://github.com/justsimo">GitHub</a>
-        <a class="plain" href="https://orcid.org/0009-0000-1346-9826">ORCID</a>
-        <a class="plain" href="cv.pdf" type="application/pdf">CV<span class="visually-hidden"> (PDF, 280 KB)</span></a>
+        <a class="btn" href="mailto:simonegatto.dev@gmail.com">Write me</a>
+        <a class="plain" href="cv.pdf" type="application/pdf">Download CV<span class="visually-hidden"> (PDF, 280 KB)</span></a>
       </p>
     </div>
-  </section>
+    <div class="stage3d" aria-hidden="true">
+      <div class="monitor"><div class="scr">
+        <p class="face"><span class="ko">:(</span><span class="ok">:)</span></p>
+        <p class="msg">Your PC ran into a problem. Collecting info about the engineer you need.</p>
+        <p class="boot">100% complete</p>
+        <div class="small"><img src="images/qr-code.svg" width="96" height="96" alt=""><span>If you need to hire an engineer, give them this info:<br>Stop code: <b>SCAN_IT</b></span></div>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="manifesto" aria-label="Manifesto" data-phase="02|Manifesto">
+  <div class="pin"><div class="wrap">
+    <p class="code" data-decode>MANIFESTO</p>
+    <p class="big"><span class="t" style="--i:0">Most</span> <span class="t" style="--i:1">AI</span> <span class="t" style="--i:2">works</span> <span class="t" style="--i:3">on</span> <span class="t" style="--i:4"><span class="bug">demo day.</span></span> <span class="t" style="--i:5">The</span> <span class="t" style="--i:6">hard</span> <span class="t" style="--i:7">part</span> <span class="t" style="--i:8">is</span> <span class="t" style="--i:9">the</span> <span class="t" style="--i:10">system</span> <span class="t" style="--i:11">that</span> <span class="t" style="--i:12">still</span> <span class="t" style="--i:13">works</span> <span class="t" style="--i:14">when</span> <span class="t" style="--i:15">the</span> <span class="t" style="--i:16">data</span> <span class="t" style="--i:17">shifts</span> <span class="t" style="--i:18">and</span> <span class="t" style="--i:19">nobody</span> <span class="t" style="--i:20">is</span> <span class="t" style="--i:21">watching.</span> <span class="t" style="--i:22">That's</span> <span class="t" style="--i:23">the</span> <span class="t" style="--i:24">one</span> <span class="t" style="--i:25">I</span> <span class="t" style="--i:26"><span class="fix">build.</span></span></p>
+  </div></div>
+</section>
+
+<section id="now" class="sec now" aria-labelledby="now-title" data-phase="03|Now">
+  <div class="wrap">
+    <div class="head2">
+      <div><p class="code" data-decode>WORK_IN_PRODUCTION</p>
+      <h2 id="now-title">Taking prototypes to <span class="bug" aria-hidden="true">the demo</span> <span class="fix">production</span></h2></div>
+      <p class="lede">Since January 2026 I've been a Machine Learning Engineer at NTT&nbsp;DATA Gov&nbsp;&amp;&nbsp;Tech, where I build NLP, RAG and Document AI pipelines for public-sector use cases.</p>
+    </div>
+    <ul class="cols">
+      <li><p class="n">01 · Evaluate</p><h3>Measure first</h3><p>Model evaluation and agentic patterns. What I check first is whether a system is reliable and measurable under real deployment conditions.</p></li>
+      <li><p class="n">02 · Retrieve</p><h3>Search that holds</h3><p>Integration with search and retrieval infrastructure, so answers come from the right documents.</p></li>
+      <li><p class="n">03 · Ship</p><h3>Still working next month</h3><p>From experimental prototypes to production-ready systems.</p></li>
+    </ul>
+    <div class="after">
+      <p>I'm also studying how agentic AI (multi-step reasoning, tool use, orchestration) changes what production systems can do, and I follow the Machine Unlearning research closely.</p>
+      <p class="tools"><span>Tools I work with:</span> Python, PyTorch, Hugging Face Transformers, LlamaIndex, sentence-transformers, Docling, FastAPI, Pydantic, ElasticSearch, OpenSearch.</p>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="research" aria-labelledby="research-title" data-phase="04|Research">
+  <div class="forget"><div class="pin"><div class="wrap">
+    <p class="code" data-decode>PAPER_PUBLISHED</p>
+    <figure class="paper">
+      <blockquote cite="https://doi.org/10.3390/fi18030174">
+        <p><span class="keep" style="--i:0">Machine</span> <span class="keep" style="--i:1">Unlearning:</span> <span style="--i:2">A</span> <span style="--i:3">Perspective,</span> <span style="--i:4">Taxonomy,</span> <span style="--i:5">and</span> <span style="--i:6">Benchmark</span> <span style="--i:7">Evaluation</span></p>
+      </blockquote>
+      <figcaption><strong>Simone Gatto</strong>, Cristian Cosentino, Fabrizio Marozzo, Pietro Liò. <cite>Future Internet</cite> (MDPI), 2026.</figcaption>
+    </figure>
+    <p class="meter" aria-hidden="true"><i></i><span></span></p>
+  </div></div></div>
+  <div class="wrap under">
+    <h2 id="research-title" class="lede">Teaching models to <span class="bug" aria-hidden="true">remember</span> <span class="fix">forget</span></h2>
+    <div>
+      <p>I study Machine Unlearning: making a trained model forget specific data while keeping what it knows. It matters for privacy, and for fixing a model that learned from data it shouldn't have. The paper proposes a taxonomy of unlearning methods and a benchmark for supervised NLP, comparing retraining, SISA and approximate unlearning on DistilBERT and AG News across utility, forgetting, privacy and efficiency. It grew out of my Master's thesis, <cite>Erasing Data Influence: Machine Unlearning for Privacy in Machine Learning Models</cite> (University of Calabria, 2025).</p>
+      <p class="actions"><a class="btn" href="https://doi.org/10.3390/fi18030174">Read the paper<span class="visually-hidden">: doi 10.3390/fi18030174</span></a> <a class="plain" href="https://orcid.org/0009-0000-1346-9826">ORCID profile</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="work" aria-labelledby="work-title" data-phase="05|Work">
+  <div class="pin"><div class="sticky">
+    <div class="wrap top">
+      <div><p class="code" data-decode>SELECTED_BUILDS</p>
+      <h2 id="work-title">Three problems, <span class="bug" aria-hidden="true">one model</span> <span class="fix">three models</span></h2></div>
+      <p class="count" aria-hidden="true"><small>/ 03</small></p>
+    </div>
+    <ul class="track">
+      <li class="card"><p class="big-n" aria-hidden="true">01</p><div><h3>Can a Transformer learn the greatest common divisor?</h3><p>A research project framing GCD as a sequence-to-sequence task. I designed tokenisation schemes across several number bases, compared uniform and log-uniform training distributions, and measured accuracy, grokking and out-of-distribution generalisation on natural and stratified test sets.</p><p class="tags">Reasoning · Transformers · synthetic data · grokking</p></div></li>
+      <li class="card"><p class="big-n" aria-hidden="true">02</p><div><h3>What did Twitter feel about COP26 and COP27?</h3><p>Sentiment analysis of climate conversations with lexicon and transformer models. I harmonised several datasets, extracted time and place signals, compared VADER with Twitter-RoBERTa and used regression to read how sentiment moved over time.</p><p class="tags">Language · NLP · VADER · Twitter-RoBERTa · time series</p></div></li>
+      <li class="card"><p class="big-n" aria-hidden="true">03</p><div><h3>Finding power lines from the air</h3><p>Detection and segmentation of power cables and towers in aerial images with YOLOv9-e on the TTPLA dataset. I built the data pipeline (resizing, flips, crops, rotations, shear), trained on Kaggle and tuned hyperparameters with Optuna for mAP50.</p><p class="tags">Vision · YOLOv9-e · Optuna</p></div></li>
+    </ul>
+  </div></div>
+  <div class="wrap more-wrap">
+    <h3 class="more-title">More projects</h3>
+    <dl class="more">
+      <div><dt>xG shot classifier</dt><dd>Three-class shot outcome (no goal, on target, goal) from Expected Goals data of the Top-5 European leagues, 2017/18. Voting, MLP, XGBoost and Random Forest with grid search.</dd></div>
+      <div><dt>Distributed leader election</dt><dd>Fault-tolerant coordinator on Apache ZooKeeper: Java clients with ephemeral sequential znodes and predecessor watchers, crash tests with Docker Compose.</dd></div>
+      <div><dt>Low-level FSS optimisation</dt><dd>Fish School Search in C and x86 Assembly with SSE and AVX paths, loop unrolling, cache-friendly memory access and OpenMP.</dd></div>
+      <div><dt>YourBestWinery</dt><dd>Requirements with GOREM and a Purchase microservice in Spring with REST and OAuth2/Keycloak, for a B2C and B2B wine sales platform.</dd></div>
+      <div><dt>Beach resort reservations</dt><dd>Full-stack booking platform: availability, bookings and a user dashboard with JSF/PrimeFaces, EJB and Hibernate/JPA on WildFly.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="path" class="sec path" aria-labelledby="path-title" data-phase="06|Log">
+  <div class="wrap">
+    <div class="head2">
+      <div><p class="code" data-decode>RUNTIME_LOG</p>
+      <h2 id="path-title">Work and <span class="bug" aria-hidden="true">errors</span> <span class="fix">education</span></h2></div>
+      <p class="lede">Most recent first. Languages: Italian (native), English (B2), Spanish (A2).</p>
+    </div>
+    <table class="log">
+      <caption class="visually-hidden">Work and education, most recent first</caption>
+      <thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Where</th></tr></thead>
+      <tbody>
+        <tr><td>01/2026 – now</td><th scope="row">Machine Learning Engineer</th><td>NTT DATA Gov &amp; Tech</td></tr>
+        <tr><td>09/2021 – 12/2025</td><th scope="row">MSc Computer Engineering, AI and Machine Learning</th><td>University of Calabria</td></tr>
+        <tr><td>06/2023 – 06/2024</td><th scope="row">University tutor</th><td>University of Calabria</td></tr>
+        <tr><td>12/2022 – 12/2023</td><th scope="row">Digital Civil Service volunteer, Cohesion and Digital Inclusion Helpdesk</th><td>Department for Digital Transformation</td></tr>
+        <tr><td>02/2021 – 07/2021</td><th scope="row">Web developer intern (WordPress, WooCommerce)</th><td>Fisima</td></tr>
+        <tr><td>05/2020 – 05/2021</td><th scope="row">Full Stack Development diploma</th><td>Start2Impact</td></tr>
+        <tr><td>09/2016 – 04/2021</td><th scope="row">BSc Computer Engineering, thesis on a virtual environmental sensor for speech recognition with Node-RED</th><td>University of Calabria</td></tr>
+        <tr><td>09/2014</td><th scope="row">English B2 with Merit, Trinity GESE Grade 7</th><td>Alpha College, Dublin</td></tr>
+        <tr><td>09/2011 – 07/2016</td><th scope="row">IT Technician diploma, ECDL Full Standard, Cisco IT Essentials</th><td>ITT G. Malafarina</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="outside" class="sec outside" aria-labelledby="outside-title" data-phase="07|Outside">
+  <div class="wrap split">
+    <div>
+      <p class="code" data-decode>OFFLINE_PROCESSES</p>
+      <h2 id="outside-title">Outside the <span class="bug" aria-hidden="true">office</span> <span class="fix">code</span></h2>
+      <p class="lede">Most of what I know about teams I learned running student communities.</p>
+      <ul class="facts">
+        <li>Co-founded <strong>League of UniCal</strong>, a university esports community of 100+ members. I organised League of Legends tournaments with 200+ attendees and a Red Bull partnership, and we took part in Cosenza Comics and Games.</li>
+        <li>Vice-president, then president of the <strong>AURORA Student Association</strong> at UniCal, 2019–2025.</li>
+        <li>Elected students' representative for the DIMES department.</li>
+        <li>Led the Italian group at the Erasmus+ youth exchange <cite>The Right to Choose – Choose Right!</cite> (April 2019).</li>
+        <li>Inter fan. I've travelled in Ireland, Poland, Malta, Bulgaria, Romania, Switzerland and Spain. Fantacalcio has replaced competitive gaming.</li>
+      </ul>
+    </div>
+    <figure class="portrait">
+      <!-- SLOT ritratto: Ritratto di Simone, taglio 4:5, sfondo neutro -->
+      <picture data-slot="ritratto">
+        <source type="image/avif" srcset="media/out/ritratto-320.avif 320w, media/out/ritratto-480.avif 480w, media/out/ritratto-640.avif 640w, media/out/ritratto-960.avif 960w" sizes="(min-width: 56rem) 22rem, 70vw">
+        <source type="image/webp" srcset="media/out/ritratto-320.webp 320w, media/out/ritratto-480.webp 480w, media/out/ritratto-640.webp 640w, media/out/ritratto-960.webp 960w" sizes="(min-width: 56rem) 22rem, 70vw">
+        <img src="media/out/ritratto-960.jpg" srcset="media/out/ritratto-320.jpg 320w, media/out/ritratto-480.jpg 480w, media/out/ritratto-640.jpg 640w, media/out/ritratto-960.jpg 960w" sizes="(min-width: 56rem) 22rem, 70vw" width="960" height="1200" alt="Simone Gatto" loading="lazy" decoding="async">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+<section id="contact" class="final" aria-labelledby="contact-title" data-phase="08|Ready">
+  <div class="pin"><div class="wrap">
+    <p class="done" aria-hidden="true"></p>
+    <h2 id="contact-title" class="visually-hidden">Contact</h2>
+    <a class="card-qr" href="scan.html"><img src="images/qr-code.svg" width="240" height="240" alt="QR code: open the page for recruiters"></a>
+    <p class="stop">Stop code: <b>SCAN_IT</b> · scan it, or just write</p>
+    <p class="actions">
+      <a class="btn" href="mailto:simonegatto.dev@gmail.com">simonegatto.dev@gmail.com</a>
+      <a class="plain" href="https://www.linkedin.com/in/simone-gatto23/">LinkedIn</a>
+      <a class="plain" href="https://github.com/justsimo">GitHub</a>
+      <a class="plain" href="https://orcid.org/0009-0000-1346-9826">ORCID</a>
+      <a class="plain" href="cv.pdf" type="application/pdf">CV<span class="visually-hidden"> (PDF, 280 KB)</span></a>
+    </p>
+  </div></div>
+</section>
 </main>
 
 <footer class="foot">
