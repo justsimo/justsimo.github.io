@@ -31,8 +31,8 @@
     --step-1: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
     --step-2: clamp(2rem, 1.3rem + 2.6vw, 3rem);
     --step-3: clamp(1.9rem, 1.1rem + 3.4vw, 4rem);
-    --step-hero: clamp(2.6rem, 1.2rem + 5.4vw, 5.5rem);
-    --step-smile: clamp(5rem, 2.5rem + 7vw, 9rem);
+    --step-hero: clamp(2.6rem, 1.2rem + 5.6vw, 6rem);
+    --step-smile: clamp(5.5rem, 2.5rem + 9vw, 12rem);
     --space: 0.5rem;
     --gutter: clamp(1.25rem, 7vw, 8rem);
     --radius: 0;
@@ -103,8 +103,11 @@
   .screen { background: var(--blue); color: var(--white); }
   .screen a { color: var(--white); }
   .screen :focus-visible { outline-color: var(--white); }
-  .hero { min-block-size: calc(100svh - var(--strip-h)); display: grid; align-items: center;
-          padding-block: clamp(2rem, 1.5rem + 3vw, 4rem); }
+  .home .strip { position: fixed; inset: 0 0 auto 0; }
+  .hero .screen { min-block-size: 100svh; display: grid; align-items: center; overflow: hidden;
+                  padding-block: calc(var(--strip-h) + clamp(1.5rem, 1rem + 2vw, 3rem)) clamp(2rem, 1.5rem + 3vw, 4rem); }
+  .smile { display: inline-block; transform-origin: 30% 55%; }
+  .boot-n { display: none; }
   .hero > .wrap, .page-screen > .wrap { inline-size: 100%; }
   .smile { font-size: var(--step-smile); font-weight: 300; line-height: 0.85; margin-block-end: 0.15em; }
   .hero h1 { font-size: var(--step-hero); letter-spacing: -0.015em; line-height: 1.02; max-inline-size: 16ch; }
@@ -112,11 +115,13 @@
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-block-start: 2rem; }
   .btn { display: inline-flex; align-items: center; min-block-size: 48px; padding: 0 1.4rem; background: var(--white);
          color: var(--blue); font-weight: 600; text-decoration: none; border-radius: var(--radius);
-         transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+         position: relative; isolation: isolate; overflow: hidden; transition: color 0.35s var(--ease); }
+  .btn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink);
+                transform: translateY(101%); transition: transform 0.35s var(--ease); }
   .screen a.btn { color: var(--blue); }
-  .screen a.btn:hover, .btn:hover { background: var(--ink); color: var(--white); }
-  .btn-blue { background: var(--blue); color: var(--white); }
-  .btn-blue:hover { background: var(--deep); color: var(--white); }
+  .screen a.btn:hover, .btn:hover { color: var(--white); }
+  .btn:hover::after { transform: none; }
+  .btn-blue, .screen a.btn-blue { background: var(--blue); color: var(--white); }
   .plain { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; font-weight: 600; }
   .stop { display: flex; align-items: center; gap: 1.25rem; margin-block-start: clamp(2rem, 1.5rem + 2vw, 3.5rem); font-size: 0.9375rem; line-height: 1.5; }
   .qr { flex: none; display: block; padding: 6px; background: var(--white); }
@@ -132,12 +137,16 @@
   .tools span { font-weight: 600; color: var(--ink); }
 
   /* Ricerca: la citazione è il soggetto */
-  .paper { margin-block: clamp(2.5rem, 2rem + 3vw, 5rem); padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  .research { padding-block-start: 0; }
+  .stage { padding-block: clamp(4rem, 3rem + 6vw, 9rem) 2rem; }
+  .paper { margin-block: clamp(1.5rem, 1rem + 2vw, 3rem) 0; padding-block: clamp(1.5rem, 1rem + 2vw, 3rem);
            border-block: 1px solid var(--ink); }
-  .paper blockquote p { font-size: var(--step-3); font-weight: 300; line-height: 1.05; letter-spacing: -0.015em; max-inline-size: 22ch; }
+  .paper blockquote p { font-size: clamp(2.2rem, 1rem + 4.6vw, 5.6rem); font-weight: 300; line-height: 1.02; letter-spacing: -0.02em; max-inline-size: 17ch; }
+  .paper blockquote span { display: inline-block; }
+  .state { display: none; }
   .paper figcaption { margin-block-start: 1.5rem; color: var(--muted); }
   .paper figcaption strong { color: var(--ink); }
-  .under { align-items: end; }
+  .under { align-items: end; margin-block-start: 2.5rem; }
   @media (min-width: 56rem) { .under { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
   .under p:first-child { max-inline-size: var(--measure); }
 
@@ -193,20 +202,87 @@
   .visually-hidden { position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
-/* Mossa firma: la percentuale "complete" diventa l'avanzamento di lettura.
-   Scroll-driven animations (newly available): solo con supporto e senza riduzione del movimento.
-   Senza, la striscia mostra solo nome e menu, e la pagina è completa. */
+/* MOVIMENTO (direzione C, prototipo approvato da Simone il 21/12/2026).
+   Tutto dentro no-preference: con la riduzione del movimento la pagina è ferma e completa.
+   Apertura con animazioni a tempo (Baseline); scroll-driven (newly available) solo dentro @supports. */
 @property --p { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --n { syntax: "<integer>"; inherits: true; initial-value: 0; }
 @layer motion {
   @media (prefers-reduced-motion: no-preference) {
+    /* 1. Apertura: la schermata "va in crash", il testo si compone, la percentuale corre */
+    .js .hero .screen, .js .page-screen { position: relative; }
+    .js .hero .screen::before, .js .page-screen::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: var(--paper); transform-origin: bottom; animation: crash 0.7s cubic-bezier(.7, 0, .2, 1) both; }
+    @keyframes crash { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+    .js .smile { animation: pop 0.9s 0.45s var(--ease) both; }
+    @keyframes pop { from { opacity: 0; scale: 0.6; rotate: -12deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+    .js .hero h1, .js .hero .intro, .js .hero .actions, .js .hero .stop, .js .page-screen h1, .js .page-screen .intro, .js .page-screen .actions, .js .page-screen .stopline {
+      animation: compose 0.6s var(--ease) both; }
+    .js .hero h1, .js .page-screen h1 { animation-delay: 0.7s; } .js .hero .intro, .js .page-screen .intro { animation-delay: 0.85s; }
+    .js .hero .actions { animation-delay: 1s; } .js .hero .stop { animation-delay: 1.1s; }
+    .js .page-screen .actions { animation-delay: 2s; } .js .page-screen .stopline { animation-delay: 2.2s; }
+    @keyframes compose { from { opacity: 0; translate: 0 0.6em; clip-path: inset(0 0 100% 0); }
+                         to { opacity: 1; translate: 0 0; clip-path: inset(0 0 -20% 0); } }
+    .js .boot-n { display: block; font-size: var(--step-1); font-weight: 300; font-variant-numeric: tabular-nums; margin-block-end: 0.3rem;
+              animation: count 2.2s 1.1s cubic-bezier(.3, 0, .2, 1) both; }
+    .js .boot-n::before { counter-reset: n var(--n); content: counter(n) "% complete"; }
+    @keyframes count { from { --n: 0; } to { --n: 100; } }
+    .js .diag div { animation: compose 0.45s var(--ease) both; }
+    .js .diag div:nth-child(1) { animation-delay: 1.1s; } .js .diag div:nth-child(2) { animation-delay: 1.3s; }
+    .js .diag div:nth-child(3) { animation-delay: 1.5s; } .js .diag div:nth-child(4) { animation-delay: 1.7s; }
+
     @supports (animation-timeline: scroll()) {
+      /* 2. Scorrendo, la schermata si chiude nella striscia e scopre la pagina sotto */
+      .hero { block-size: 140svh; }
+      .hero .screen { position: sticky; inset-block-start: 0; z-index: 4; block-size: 100svh;
+        animation: shut cubic-bezier(.6, 0, .4, 1) both; animation-timeline: scroll(root); animation-range: 4vh 40vh; }
+      @keyframes shut { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 calc(100% - var(--strip-h)) 0); } }
+      .hero .screen > .wrap { animation: lift linear both; animation-timeline: scroll(root); animation-range: 0vh 28vh; }
+      @keyframes lift { 60% { opacity: 0.4; } to { opacity: 0; transform: translateY(-14vh); } }
+      .hero .smile { animation: pop 0.9s 0.45s var(--ease) both, turn linear both;
+        animation-timeline: auto, scroll(root); animation-range: normal, 0vh 28vh; }
+      @keyframes turn { to { transform: rotate(90deg) translateY(-8vw); } }
+      .first { margin-block-start: -100svh; padding-block-start: calc(var(--strip-h) + clamp(3rem, 2rem + 4vw, 6rem)); border: 0; }
+
+      /* 3. Percentuale e barra nella striscia: avanzamento di tutta la pagina */
       .strip { animation: progress linear both; animation-timeline: scroll(root); }
+      @keyframes progress { to { --p: 100; } }
       .pc { display: block; }
       .pc::before { counter-reset: p var(--p); content: counter(p) "% complete"; }
       @media (max-width: 23.99rem) { .pc::before { content: counter(p) "%"; } }
       .line { display: block; animation: line linear both; animation-timeline: scroll(root); }
-      @keyframes progress { to { --p: 100; } }
       @keyframes line { to { transform: scaleX(1); } }
+
+      /* 4. Il titolo del paper dimentica le parole e poi le ricorda (machine unlearning) */
+      .forget { block-size: 240svh; view-timeline: --forget block; }
+      .forget .stage { position: sticky; inset-block-start: var(--strip-h); min-block-size: calc(100svh - var(--strip-h));
+                       display: grid; align-content: center; padding-block: 2rem; }
+      .paper blockquote span { animation: unlearn linear both; animation-timeline: --forget;
+        animation-range: contain calc(var(--i) * 4%) contain calc(var(--i) * 4% + 46%); }
+      @keyframes unlearn { 0%, 8% { filter: blur(0); opacity: 1; } 38%, 62% { filter: blur(14px); opacity: 0.06; }
+                           92%, 100% { filter: blur(0); opacity: 1; } }
+      .state { display: grid; margin-block-start: 1.25rem; font-weight: 600; font-size: 0.9375rem; color: var(--blue); }
+      .state > * { grid-area: 1 / 1; }
+      .state .a { animation: sa linear both; animation-timeline: --forget; animation-range: contain 0% contain 100%; }
+      .state .b { animation: sb linear both; animation-timeline: --forget; animation-range: contain 0% contain 100%; }
+      @keyframes sa { 0%, 55% { opacity: 1; } 60%, 100% { opacity: 0; } }
+      @keyframes sb { 0%, 58% { opacity: 0; } 63%, 100% { opacity: 1; } }
+
+      /* 5. Le righe dei progetti si tracciano; il registro del percorso si stampa riga per riga */
+      .cases li { border-block-start-color: transparent; position: relative; }
+      .cases li::before { content: ""; position: absolute; inset: 0 0 auto 0; block-size: 1px; background: var(--ink);
+        transform-origin: left; animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+      @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      .log tbody tr { animation: print linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+      @keyframes print { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+      /* 6. Il ritratto sale come una schermata */
+      .portrait img { animation: rise linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+      @keyframes rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+      /* 7. Il contatto riapre la schermata blu dal centro */
+      .reopen { animation: reopen linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+      @keyframes reopen { from { clip-path: circle(8% at 50% 60%); } to { clip-path: circle(75% at 50% 50%); } }
     }
   }
 }

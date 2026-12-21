@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
 <title>Simone Gatto, Machine Learning Engineer at NTT DATA Gov &amp; Tech</title>
 <meta name="description" content="Simone Gatto is a Machine Learning Engineer at NTT DATA Gov &amp; Tech building NLP, RAG and Document AI pipelines, with published research on Machine Unlearning.">
 <link rel="canonical" href="https://justsimo.github.io/">
@@ -70,7 +71,7 @@
 }
 </script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="strip">
@@ -91,26 +92,28 @@
 </header>
 
 <main id="main">
-  <section class="screen hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <p class="smile" aria-hidden="true">:)</p>
-      <h1 id="hero-title">AI systems that still work next month.</h1>
-      <p class="intro">Your PC ran into Simone Gatto's website. Nothing is broken: I'm a Machine Learning Engineer at NTT&nbsp;DATA Gov&nbsp;&amp;&nbsp;Tech, building NLP, RAG and Document AI pipelines that stay measurable and reliable in production.</p>
-      <p class="actions">
-        <a class="btn" href="mailto:simonegatto.dev@gmail.com">Write me</a>
-        <a class="plain" href="cv.pdf" type="application/pdf">Download CV<span class="visually-hidden"> (PDF, 280 KB)</span></a>
-      </p>
-      <div class="stop">
-        <a class="qr" href="scan.html"><img src="images/qr-code.svg" width="96" height="96" alt="QR code that opens the hiring page"></a>
-        <p>If you need to hire an engineer, give them this info:<br>Stop code: <strong>SCAN_IT</strong></p>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="screen">
+      <div class="wrap">
+        <p class="smile" aria-hidden="true">:)</p>
+        <h1 id="hero-title">AI systems that still work next month.</h1>
+        <p class="intro">Your PC ran into Simone Gatto's website. Nothing is broken: I'm a Machine Learning Engineer at NTT&nbsp;DATA Gov&nbsp;&amp;&nbsp;Tech, building NLP, RAG and Document AI pipelines that stay measurable and reliable in production.</p>
+        <p class="actions">
+          <a class="btn" href="mailto:simonegatto.dev@gmail.com">Write me</a>
+          <a class="plain" href="cv.pdf" type="application/pdf">Download CV<span class="visually-hidden"> (PDF, 280 KB)</span></a>
+        </p>
+        <div class="stop">
+          <a class="qr" href="scan.html"><img src="images/qr-code.svg" width="96" height="96" alt="QR code that opens the hiring page"></a>
+          <p><span class="boot-n" aria-hidden="true"></span>If you need to hire an engineer, give them this info:<br>Stop code: <strong>SCAN_IT</strong></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="now" class="sec now" aria-labelledby="now-title">
+  <section id="now" class="sec now first" aria-labelledby="now-title">
     <div class="wrap split">
       <div class="head">
-        <p class="code">WORK_IN_PRODUCTION</p>
+        <p class="code" data-decode>WORK_IN_PRODUCTION</p>
         <h2 id="now-title">What I'm building now</h2>
       </div>
       <div class="prose">
@@ -123,26 +126,28 @@
   </section>
 
   <section id="research" class="sec research" aria-labelledby="research-title">
-    <div class="wrap">
-      <p class="code">PAPER_PUBLISHED</p>
-      <h2 id="research-title">Teaching models to forget</h2>
-      <p class="lede narrow">I study Machine Unlearning: making a trained model forget specific data while keeping what it knows. It matters for privacy, and for fixing a model that learned from data it shouldn't have.</p>
-      <figure class="paper">
-        <blockquote cite="https://doi.org/10.3390/fi18030174">
-          <p>Machine Unlearning: A Perspective, Taxonomy, and Benchmark Evaluation</p>
-        </blockquote>
-        <figcaption><strong>Simone Gatto</strong>, Cristian Cosentino, Fabrizio Marozzo, Pietro Liò. <cite>Future Internet</cite> (MDPI), 2026.</figcaption>
-      </figure>
-      <div class="split under">
-        <p>The paper proposes a taxonomy of unlearning methods and a benchmark for supervised NLP. It compares retraining, SISA and approximate unlearning on DistilBERT and AG News, measuring utility, forgetting, privacy and efficiency. It grew out of my Master's thesis, <cite>Erasing Data Influence: Machine Unlearning for Privacy in Machine Learning Models</cite> (University of Calabria, 2025).</p>
-        <p class="actions"><a class="btn btn-blue" href="https://doi.org/10.3390/fi18030174">Read the paper<span class="visually-hidden">: doi 10.3390/fi18030174</span></a> <a class="plain" href="https://orcid.org/0009-0000-1346-9826">ORCID profile</a></p>
+    <div class="forget">
+      <div class="stage wrap">
+        <p class="code" data-decode>PAPER_PUBLISHED</p>
+        <h2 id="research-title">Teaching models to forget</h2>
+        <figure class="paper">
+          <blockquote cite="https://doi.org/10.3390/fi18030174">
+            <p><span style="--i:0">Machine</span> <span style="--i:1">Unlearning:</span> <span style="--i:2">A</span> <span style="--i:3">Perspective,</span> <span style="--i:4">Taxonomy,</span> <span style="--i:5">and</span> <span style="--i:6">Benchmark</span> <span style="--i:7">Evaluation</span></p>
+          </blockquote>
+          <figcaption><strong>Simone Gatto</strong>, Cristian Cosentino, Fabrizio Marozzo, Pietro Liò. <cite>Future Internet</cite> (MDPI), 2026.</figcaption>
+        </figure>
+        <p class="state" aria-hidden="true"><span class="a">Unlearning in progress: forgetting the data it shouldn't keep…</span><span class="b">Forgotten what it should. Kept what it knows.</span></p>
       </div>
+    </div>
+    <div class="wrap split under">
+      <p>I study Machine Unlearning: making a trained model forget specific data while keeping what it knows. It matters for privacy, and for fixing a model that learned from data it shouldn't have. The paper proposes a taxonomy of unlearning methods and a benchmark for supervised NLP, comparing retraining, SISA and approximate unlearning on DistilBERT and AG News across utility, forgetting, privacy and efficiency. It grew out of my Master's thesis, <cite>Erasing Data Influence: Machine Unlearning for Privacy in Machine Learning Models</cite> (University of Calabria, 2025).</p>
+      <p class="actions"><a class="btn btn-blue" href="https://doi.org/10.3390/fi18030174">Read the paper<span class="visually-hidden">: doi 10.3390/fi18030174</span></a> <a class="plain" href="https://orcid.org/0009-0000-1346-9826">ORCID profile</a></p>
     </div>
   </section>
 
   <section id="work" class="sec work" aria-labelledby="work-title">
     <div class="wrap">
-      <p class="code">SELECTED_BUILDS</p>
+      <p class="code" data-decode>SELECTED_BUILDS</p>
       <h2 id="work-title">Selected projects</h2>
       <p class="lede narrow">University and personal projects, picked to show three different problems: reasoning, language and vision.</p>
       <ul class="cases">
@@ -175,7 +180,7 @@
 
   <section id="path" class="sec path" aria-labelledby="path-title">
     <div class="wrap">
-      <p class="code">RUNTIME_LOG</p>
+      <p class="code" data-decode>RUNTIME_LOG</p>
       <h2 id="path-title">Work and education</h2>
       <table class="log">
         <caption class="visually-hidden">Work and education, most recent first</caption>
@@ -199,7 +204,7 @@
   <section id="outside" class="sec outside" aria-labelledby="outside-title">
     <div class="wrap split">
       <div>
-        <p class="code">OFFLINE_PROCESSES</p>
+        <p class="code" data-decode>OFFLINE_PROCESSES</p>
         <h2 id="outside-title">Outside the code</h2>
         <p class="lede">Most of what I know about teams I learned running student communities.</p>
         <ul class="facts">
@@ -221,9 +226,9 @@
     </div>
   </section>
 
-  <section id="contact" class="screen contact" aria-labelledby="contact-title">
+  <section id="contact" class="screen contact reopen" aria-labelledby="contact-title">
     <div class="wrap">
-      <p class="code">READY_TO_TALK</p>
+      <p class="code" data-decode>READY_TO_TALK</p>
       <p class="done">100% complete</p>
       <h2 id="contact-title">The most useful AI system is the one that still works next month.</h2>
       <p class="intro">If you're building one, write to me.</p>
@@ -245,6 +250,6 @@
     <p>Code under the <a href="https://github.com/justsimo/justsimo.github.io/blob/master/LICENSE">MIT licence</a></p>
   </div>
 </footer>
-<script src="js/menu.js" defer></script>
+<script src="js/site.js" defer></script>
 </body>
 </html>
