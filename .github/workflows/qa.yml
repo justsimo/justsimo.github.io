@@ -26,10 +26,14 @@ jobs:
         with:
           python-version: "3.12"
       # Per Astro: aggiungere qui `npm ci && npm run build` e impostare SITO: dist
+      # Il kit va spostato fuori dal sito, altrimenti html-validate controlla anche i suoi modelli
       - name: wm qa
-        run: bash .wm/strumenti/wm qa "$SITO" --report qa-report
+        run: |
+          mv .wm "$RUNNER_TEMP/wm"
+          bash "$RUNNER_TEMP/wm/strumenti/wm" qa "$SITO" --report "$RUNNER_TEMP/qa-report"
+          cp -R "$RUNNER_TEMP/qa-report" qa-report
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: qa-report
-          path: qa-report
+          path: ${{ runner.temp }}/qa-report
