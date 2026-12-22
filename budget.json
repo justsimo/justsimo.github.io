@@ -6,5 +6,8 @@
   "font_kb": 50,
   "img_kb": 150,
   "totale_kb": 250,
-  "terze_parti_ammesse": []
+  "terze_parti_ammesse": [],
+  "noindex_voluto": [
+    "scan.html"
+  ]
 }
