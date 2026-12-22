@@ -110,7 +110,8 @@
   /* HUD: nome, menu, fase, avanzamento */
   .hud { position: fixed; inset: 0 0 auto; z-index: 50; block-size: var(--hud-h); display: flex; align-items: center; gap: 1rem;
          padding-inline: var(--gutter); font: 400 0.75rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
-         background: linear-gradient(var(--night) 30%, rgb(6 9 15 / 0)); }
+         background: rgb(6 9 15 / 0.94); border-block-end: 1px solid var(--rule); }
+  @supports (backdrop-filter: blur(1px)) { .hud { background: rgb(6 9 15 / 0.8); backdrop-filter: blur(12px); } }
   .hud .name { white-space: nowrap; font: 600 1rem/1 var(--font); letter-spacing: 0; text-transform: none; text-decoration: none; margin-inline-end: auto;
                min-block-size: 44px; display: inline-flex; align-items: center; }
   .menu-btn { min-block-size: 44px; padding: 0 1rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent;
@@ -202,7 +203,7 @@
   .card h3 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.3rem); line-height: 1.1; margin-block-end: 1rem; }
   .card p { color: var(--muted); }
   .card .tags { margin-block-start: 1.5rem; font: 400 0.75rem/1.6 var(--mono); color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
-  .more-wrap { padding-block: 3rem clamp(5rem, 10vw, 9rem); }
+  .more-wrap { padding-block: 3rem 0; }
   .more-title { font: 400 0.75rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-block-end: 1.5rem; }
   .more { display: grid; gap: 0; border-block-start: 1px solid var(--rule); }
   .more div { display: grid; gap: 0.3rem 2rem; padding-block: 1.1rem; border-block-end: 1px solid var(--rule); }
@@ -313,7 +314,9 @@
       @keyframes pc { from { --pc: 0; } to { --pc: 100; } }
 
       /* 1. lo schermo si raddrizza e diventa la pagina */
-      .hero { block-size: 220svh; view-timeline: --hero block; }
+      /* view-timeline-inset: 0 — senza, lo scroll-padding-top (barra fissa) sposta tutte le timeline di 72 px:
+         a scroll 0 il titolo era già sfocato al 20%. */
+      .hero { block-size: 200svh; view-timeline: --hero block; view-timeline-inset: 0; }
       .hero .pin { position: sticky; inset-block-start: 0; block-size: 100svh; }
       .hero .monitor { animation: poweron 1.1s var(--ease) 0.15s both, enter linear both;
                        animation-timeline: auto, --hero; animation-range: normal, contain 0% contain 100%; }
@@ -323,16 +326,15 @@
         100% { transform: translateX(var(--dx, -80%)) scale(var(--zoom, 5)); border-radius: 0; } }
       .hero .copy { animation: leave linear both; animation-timeline: --hero; animation-range: contain 0% contain 40%; }
       @keyframes leave { to { opacity: 0; transform: translateX(-8vw); filter: blur(8px); visibility: hidden; } }
-      .hero .scr, .hero .monitor::before { animation: fade linear both; animation-timeline: --hero; animation-range: contain 30% contain 60%; }
+      .hero .scr, .hero .monitor::before { animation: fade linear both; animation-timeline: --hero; animation-range: contain 55% contain 85%; }
       @keyframes fade { to { opacity: 0; } }
 
       /* 2. manifesto: le parole si accendono, "demo day" si barra, "build" si illumina */
-      .manifesto { block-size: 300svh; view-timeline: --man block; }
+      .manifesto { block-size: 280svh; view-timeline: --man block; view-timeline-inset: 0; }
       .manifesto .pin { position: sticky; inset-block-start: 0; block-size: 100svh; overflow: clip; }
       .manifesto .t { animation: lit linear both; animation-timeline: --man;
                       animation-range: contain calc(var(--i) * 2.6%) contain calc(var(--i) * 2.6% + 8%); }
       @keyframes lit { from { opacity: 0.5; } to { opacity: 1; } }
-      .manifesto .bug { animation: strike linear both; animation-timeline: --man; animation-range: contain 78% contain 86%; }
       .manifesto .fix { color: inherit; animation: glow linear both; animation-timeline: --man; animation-range: contain 84% contain 94%; }
       @keyframes glow { to { text-shadow: 0 0 .5em rgb(255 255 255 / .9), 0 0 1.4em rgb(150 210 255 / .8); } }
       .manifesto .wrap { animation: shut linear both; animation-timeline: --man; animation-range: exit 0% exit 80%; }
@@ -348,7 +350,7 @@
       .portrait img { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
 
       /* 4. ricerca: il modello dimentica parola per parola */
-      .forget { block-size: 260svh; view-timeline: --res block; }
+      .forget { block-size: 240svh; view-timeline: --res block; view-timeline-inset: 0; }
       .research .pin { position: sticky; inset-block-start: 0; block-size: 100svh; }
       .paper blockquote span { animation: unlearn linear both; animation-timeline: --res;
                                animation-range: contain calc(10% + var(--i) * 8%) contain calc(22% + var(--i) * 8%); }
@@ -361,26 +363,26 @@
       .meter span::before { counter-reset: n var(--n); content: "Forgetting · " counter(n) "%"; }
 
       /* 5. lavoro: scorrimento orizzontale legato allo scroll */
-      .work .pin { block-size: 340svh; padding: 0; overflow: visible; view-timeline: --work block; }
+      .work .pin { block-size: 300svh; padding: 0; overflow: visible; view-timeline: --work block; view-timeline-inset: 0; }
       .work .sticky { position: sticky; inset-block-start: 0; block-size: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: clip; }
       .track { overflow: visible; inline-size: max-content; scroll-snap-type: none;
-               animation: slide linear both; animation-timeline: --work; animation-range: contain 5% contain 95%; }
+               animation: slide linear both; animation-timeline: --work; animation-range: contain 8% contain 88%; }
       @keyframes slide { to { transform: translateX(calc(-100% + 100vw)); } }
       .count { display: block; font: 300 clamp(3rem, 2rem + 3vw, 5rem)/1 var(--font); white-space: nowrap; font-variant-numeric: tabular-nums;
-               animation: step linear both; animation-timeline: --work; animation-range: contain 5% contain 95%; }
+               animation: step linear both; animation-timeline: --work; animation-range: contain 8% contain 88%; }
       .count::before { counter-reset: c var(--c); content: "0" counter(c); }
       .count small { font: 400 0.8rem var(--mono); color: var(--muted); letter-spacing: 0.1em; margin-inline-start: 0.4rem; }
-      @keyframes step { 0% { --c: 1; } 35% { --c: 2; } 70%, 100% { --c: 3; } }
+      @keyframes step { 0% { --c: 1; } 25% { --c: 2; } 75%, 100% { --c: 3; } }
 
       .log tbody tr { animation: print linear both; animation-timeline: view(); animation-range: entry 20% cover 25%; }
 
       /* 8. finale: si arriva al 100% e il QR esce dallo schermo */
-      .final { block-size: 200svh; view-timeline: --fin block; }
+      .final { block-size: 160svh; view-timeline: --fin block; view-timeline-inset: 0; }
       .final .pin { position: sticky; inset-block-start: 0; block-size: 100svh; }
-      .done { animation: boot linear both; animation-timeline: --fin; animation-range: contain 0% contain 45%; }
-      .card-qr { animation: qr linear both; animation-timeline: --fin; animation-range: contain 0% contain 55%; }
+      .done { animation: boot linear both; animation-timeline: --fin; animation-range: entry 40% contain 50%; }
+      .card-qr { animation: qr linear both; animation-timeline: --fin; animation-range: entry 50% contain 60%; }
       @keyframes qr { from { transform: perspective(1200px) rotateX(55deg) scale(.6); opacity: 0; filter: blur(10px); } }
-      .final .stop, .final .actions { animation: fixin linear both; animation-timeline: --fin; animation-range: contain 40% contain 65%; }
+      .final .stop, .final .actions { animation: fixin linear both; animation-timeline: --fin; animation-range: contain 30% contain 60%; }
     }
     @media (max-width: 55.99rem) { .monitor { --zoom: 6; --dx: 0%; } }
   }
