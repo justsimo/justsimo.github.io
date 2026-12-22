@@ -232,7 +232,7 @@
   .portrait img { border-radius: 18px; box-shadow: var(--glow); aspect-ratio: 4 / 5; object-fit: cover; }
 
   /* FINALE: 100% e il QR */
-  .final .pin { min-block-size: 100svh; display: grid; place-items: center; text-align: center; padding-block: calc(var(--hud-h) + 1.5rem) 2rem; }
+  .final .pin { min-block-size: 100svh; display: grid; place-items: safe center; text-align: center; padding-block: calc(var(--hud-h) + 1.5rem) 2rem; }
   .done { font: 300 clamp(4rem, 2rem + 9vw, 10rem)/0.9 var(--font); letter-spacing: -0.04em; }
   .done::before { counter-reset: n var(--n); content: counter(n) "%"; }
   .card-qr { display: grid; place-items: center; margin: 2rem auto 0; inline-size: min(20rem, 68vw); aspect-ratio: 1; border-radius: 24px;
@@ -364,7 +364,7 @@
 
       /* 5. lavoro: scorrimento orizzontale legato allo scroll */
       .work .pin { block-size: 300svh; padding: 0; overflow: visible; view-timeline: --work block; view-timeline-inset: 0; }
-      .work .sticky { position: sticky; inset-block-start: 0; block-size: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: clip; }
+      .work .sticky { position: sticky; inset-block-start: 0; block-size: 100svh; display: flex; flex-direction: column; justify-content: safe center; overflow: clip; padding-block-start: var(--hud-h); }
       .track { overflow: visible; inline-size: max-content; scroll-snap-type: none;
                animation: slide linear both; animation-timeline: --work; animation-range: contain 8% contain 88%; }
       @keyframes slide { to { transform: translateX(calc(-100% + 100vw)); } }
