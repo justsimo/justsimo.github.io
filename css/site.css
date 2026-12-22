@@ -318,15 +318,20 @@
          a scroll 0 il titolo era già sfocato al 20%. */
       .hero { block-size: 200svh; view-timeline: --hero block; view-timeline-inset: 0; }
       .hero .pin { position: sticky; inset-block-start: 0; block-size: 100svh; }
+      /* il manifesto parte sotto lo schermo: quando la hero si sblocca lo scopre, senza un blu vuoto in mezzo */
+      .hero { position: relative; z-index: 2; }
+      .hero .pin { background: var(--night); }
+      .manifesto { margin-block-start: -100svh; }
       .hero .monitor { animation: poweron 1.1s var(--ease) 0.15s both, enter linear both;
                        animation-timeline: auto, --hero; animation-range: normal, contain 0% contain 100%; }
       @keyframes enter {
         0% { transform: rotateY(-24deg) rotateX(8deg) rotateZ(1deg); }
         35% { transform: none; }
-        100% { transform: translateX(var(--dx, -80%)) scale(var(--zoom, 5)); border-radius: 0; } }
+        100% { transform: translate(var(--dx, -80%), var(--dy, 0)) scale(var(--zoom, 5)); border-radius: 0; } }
       .hero .copy { animation: leave linear both; animation-timeline: --hero; animation-range: contain 0% contain 40%; }
       @keyframes leave { to { opacity: 0; transform: translateX(-8vw); filter: blur(8px); visibility: hidden; } }
-      .hero .scr, .hero .monitor::before { animation: fade linear both; animation-timeline: --hero; animation-range: contain 55% contain 85%; }
+      .hero .scr, .hero .monitor::before { animation: fade linear both; animation-timeline: --hero; animation-range: contain 50% contain 75%; }
+      .hero .pin { animation: fade linear both; animation-timeline: --hero; animation-range: contain 82% contain 100%; }
       @keyframes fade { to { opacity: 0; } }
 
       /* 2. manifesto: le parole si accendono, "demo day" si barra, "build" si illumina */
@@ -384,6 +389,6 @@
       @keyframes qr { from { transform: perspective(1200px) rotateX(55deg) scale(.6); opacity: 0; filter: blur(10px); } }
       .final .stop, .final .actions { animation: fixin linear both; animation-timeline: --fin; animation-range: contain 30% contain 60%; }
     }
-    @media (max-width: 55.99rem) { .monitor { --zoom: 6; --dx: 0%; } }
+    @media (max-width: 55.99rem) { .monitor { --zoom: 6; --dx: 0%; --dy: 28svh; } }
   }
 }
