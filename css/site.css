@@ -38,7 +38,8 @@
   [data-screen] .button:focus-visible { outline-color: var(--color-neutral); }
 
   /* The squares fly above the page; the still figures step aside only while they do */
-  .canvas { display: none; position: fixed; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
+  /* Not fixed: Safari on iPhone paints a solid band behind its toolbar when a fixed or sticky layer reaches the edge of the screen */
+  .canvas { display: none; position: absolute; top: 0; left: 0; z-index: 5; width: 100%; pointer-events: none; }
   .alive .canvas { display: block; }
   .alive [data-slot] svg { opacity: 0; }
 }
@@ -157,25 +158,21 @@
     .hello [data-slot] { width: 60vw; height: 46vw; }
     .research { padding-block: 7rem 5rem; }
     .paper { margin-top: var(--space-lg); }
-    .projects { grid-template: auto 46svh auto / minmax(0, 1fr); }
-    .stage { grid-area: 2 / 1 / 4 / 2; z-index: 3; align-self: start; height: 46svh; margin-inline: calc(var(--edge) * -1); padding: 1.5rem var(--edge) 0; background: var(--color-neutral); }
-    .stage [data-slot] { height: 36svh; }
-    .texts { grid-area: 3 / 1; }
-    .texts li { display: block; min-height: 54svh; padding-top: 1rem; }
+    /* Every project keeps its own figure above it, and nothing is pinned: see .canvas for why */
+    .projects { grid-template-columns: minmax(0, 1fr); }
+    .stage, .stage [data-slot], .texts { display: contents; }
+    .stage svg { grid-area: auto / 1; height: min(36svh, 70vw); visibility: visible; }
+    .texts li { grid-column: 1; display: block; min-height: 0; padding-block: 1.5rem clamp(3.5rem, 12svh, 7rem); }
+    .stage svg:nth-child(1) { grid-row: 2; } .texts li:nth-child(1) { grid-row: 3; }
+    .stage svg:nth-child(2) { grid-row: 4; } .texts li:nth-child(2) { grid-row: 5; }
+    .stage svg:nth-child(3) { grid-row: 6; } .texts li:nth-child(3) { grid-row: 7; }
+    .stage svg:nth-child(4) { grid-row: 8; } .texts li:nth-child(4) { grid-row: 9; }
     .record dl > div { grid-template-columns: minmax(0, 1fr); }
     .me { min-height: 0; }
     .me [data-slot] { grid-area: auto; }
     .close { padding-block: 4rem; }
     .screen { align-content: center; gap: var(--space-md); }
     .screen [data-slot], .screen .face { width: min(52vw, 32svh); }
-  }
-
-  /* Phones: each project waits, whole, under its figure; the next one slides over it */
-  @media (width < 60rem) and (min-height: 44rem) {
-    .stage { margin-bottom: 54svh; }
-    .texts li { position: sticky; top: 46svh; margin-bottom: 26svh; border-top: 2px solid; background: var(--color-neutral); }
-    .texts li:last-child { margin-bottom: 0; }
-    .texts::after { content: ""; display: block; height: 20svh; }
   }
 }
 
