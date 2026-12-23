@@ -1,7 +1,7 @@
 // The 420 squares. Every figure is an SVG in the page; this script flies the same squares from one to the next on a canvas.
 // Without it, or with reduced motion or forced colours, the SVGs stay visible and still.
 (() => {
-  const N = 420, FLIP = 750, SPARE = 120, root = document.documentElement;
+  const N = 420, FLIP = 750, root = document.documentElement;
   const canvas = document.querySelector('.canvas'), ctx = canvas?.getContext('2d');
   if (!ctx) return;
   const calm = [matchMedia('(prefers-reduced-motion: reduce)'), matchMedia('(forced-colors: active)')];
@@ -37,7 +37,7 @@
   });
   const texts = [...document.querySelectorAll('main h1, main h2, main h3, main p, main li b, main li span, main dt, main dd, main .button')];
   const screens = [...document.querySelectorAll('[data-screen]')];
-  let W, H, tall, dpr, ink, paper, queued = 0;
+  let W, H, dpr, ink, paper, queued = 0;
 
   const place = (s, f, k, o) => {
     const u = Math.min(s.r.width / f.w, s.r.height / f.h), c = f.cells[k];
@@ -60,8 +60,6 @@
   const A = {}, B = {}, O = {};
   const draw = now => {
     queued = 0;
-    // The canvas travels with the page, a little taller than the screen on both sides, so the squares also show behind a see-through toolbar
-    const at = Math.max(0, Math.min(scrollY - SPARE, document.body.offsetHeight - tall)), up = at - scrollY;
     for (const s of slots) {
       s.r = s.el.getBoundingClientRect();
       if (s.photo) { s.shown = clamp((H * .6 - s.r.top - s.r.height / 2) / (H * .1)) * clamp((s.r.bottom - H * s.leave) / (H * .12)); s.photo.style.opacity = s.shown; }
@@ -87,7 +85,7 @@
           o.s *= clamp((d - o.s * .75) / 30);
         }
       }
-      if (o.s < .3 || o.y < up - 60 || o.y > up + tall + 60) continue;
+      if (o.s < .3 || o.y < -60 || o.y > H + 60) continue;
       const h = o.s / 2;
       if (Math.abs(o.g % (Math.PI / 2)) < .001) {
         const snap = v => Math.round(v * dpr) / dpr, x = snap(o.x - h), y = snap(o.y - h);
@@ -98,10 +96,9 @@
       }
     }
     // Blue on paper, paper on blue, cut exactly where the section ends
-    canvas.style.transform = `translateY(${at}px)`;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, -up * dpr); ctx.clearRect(0, up, W, tall);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     const fill = (colour, outside) => {
-      ctx.save(); ctx.beginPath(); if (outside) ctx.rect(0, up, W, tall);
+      ctx.save(); ctx.beginPath(); if (outside) ctx.rect(0, 0, W, H);
       for (const r of blue) ctx.rect(r.left, r.top, r.width, r.height);
       ctx.clip('evenodd'); ctx.fillStyle = colour; ctx.fill(path); ctx.restore();
     };
@@ -112,7 +109,7 @@
   const measure = () => {
     for (const s of slots) if ('layouts' in s.el.dataset) s.from = s.to = s.figures[s.svg.findIndex(v => getComputedStyle(v).display !== 'none')];
     W = root.clientWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
-    tall = Math.min(H + 2 * SPARE, document.body.offsetHeight); canvas.width = W * dpr; canvas.height = tall * dpr; canvas.style.height = `${tall}px`;
+    canvas.width = W * dpr; canvas.height = H * dpr;
     const css = getComputedStyle(root); ink = css.getPropertyValue('--color-primary'); paper = css.getPropertyValue('--color-neutral'); ask();
   };
   const toggle = () => {
