@@ -38,7 +38,8 @@
   [data-screen] .button:focus-visible { outline-color: var(--color-neutral); }
 
   /* The squares fly above the page; the still figures step aside only while they do */
-  .canvas { display: none; position: fixed; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
+  /* Not fixed: Safari on iPhone paints a solid band behind its toolbar when a fixed layer reaches the edge of the screen */
+  .canvas { display: none; position: absolute; top: 0; left: 0; z-index: 5; width: 100%; pointer-events: none; }
   .alive .canvas { display: block; }
   .alive [data-slot] svg { opacity: 0; }
 }
