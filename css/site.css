@@ -156,18 +156,25 @@
     .hello [data-slot] { width: 60vw; height: 46vw; }
     .research { padding-block: 7rem 5rem; }
     .paper { margin-top: var(--space-lg); }
-    .projects { grid-template-columns: minmax(0, 1fr); }
-    .stage { grid-area: 2 / 1; z-index: 3; align-self: start; height: 46svh; margin-inline: calc(var(--edge) * -1); padding: 1.5rem var(--edge) 0; background: var(--color-neutral); }
+    .projects { grid-template: auto 46svh auto / minmax(0, 1fr); }
+    .stage { grid-area: 2 / 1 / 4 / 2; z-index: 3; align-self: start; height: 46svh; margin-inline: calc(var(--edge) * -1); padding: 1.5rem var(--edge) 0; background: var(--color-neutral); }
     .stage [data-slot] { height: 36svh; }
     .texts { grid-area: 3 / 1; }
-    .texts li { display: block; min-height: 56svh; padding-top: 1rem; }
-    .texts h3 { position: sticky; top: 46svh; padding-bottom: .9rem; margin-bottom: .2rem; background: linear-gradient(var(--color-neutral) 82%, transparent); }
+    .texts li { display: block; min-height: 54svh; padding-top: 1rem; }
     .record dl > div { grid-template-columns: minmax(0, 1fr); }
     .me { min-height: 0; }
     .me [data-slot] { grid-area: auto; }
     .close { padding-block: 4rem; }
     .screen { align-content: center; gap: var(--space-md); }
     .screen [data-slot], .screen .face { width: min(52vw, 32svh); }
+  }
+
+  /* Phones: each project waits, whole, under its figure; the next one slides over it */
+  @media (width < 60rem) and (min-height: 44rem) {
+    .stage { margin-bottom: 54svh; }
+    .texts li { position: sticky; top: 46svh; margin-bottom: 26svh; border-top: 2px solid; background: var(--color-neutral); }
+    .texts li:last-child { margin-bottom: 0; }
+    .texts::after { content: ""; display: block; height: 20svh; }
   }
 }
 

@@ -67,7 +67,7 @@
     // Which two figures are we between, and how far
     let i = 0, t = 0;
     for (let j = 0; j < slots.length - 1; j++) {
-      const a = slots[j], b = slots[j + 1].r, end = b.top + b.height / 2 - H * .64, len = Math.min(Math.max(end - a.r.bottom + H * a.leave, H * .4), H);
+      const a = slots[j], b = slots[j + 1].r, end = b.top + b.height / 2 - H * .64, len = Math.min(Math.max(end - a.r.bottom + H * a.leave, H * .4), H * .8);
       if (end - len >= 0) { i = j; t = 0; break; }
       if (end > 0) { i = j; t = 1 - end / len; break; }
       i = j + 1; t = 0;
@@ -126,10 +126,14 @@
   if (stage) {
     const rows = [...document.querySelectorAll('[data-project]')], wide = matchMedia('(min-width: 60rem)');
     const pick = row => { const i = rows.indexOf(row); stage.svg.forEach((s, j) => s.classList.toggle('on', j === i)); flip(stage, stage.figures[i]); };
+    const inside = new Set();
     let seen;
     const watch = () => {
-      seen?.disconnect();
-      seen = new IntersectionObserver(all => { for (const e of all) if (e.isIntersecting) pick(e.target); }, { rootMargin: wide.matches ? '-62% 0px -37% 0px' : '-74% 0px -25% 0px' });
+      seen?.disconnect(); inside.clear();
+      seen = new IntersectionObserver(all => {
+        for (const e of all) inside[e.isIntersecting ? 'add' : 'delete'](e.target);
+        const top = rows.findLast(r => inside.has(r)); if (top) pick(top);
+      }, { rootMargin: wide.matches ? '-62% 0px -37% 0px' : '-74% 0px -25% 0px' });
       rows.forEach(r => seen.observe(r));
     };
     wide.addEventListener('change', watch); watch();
