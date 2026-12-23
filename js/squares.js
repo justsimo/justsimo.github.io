@@ -31,13 +31,19 @@
     svg.querySelector('path').setAttribute('d', pathOf(cells));
   }
 
-  const slots = [...document.querySelectorAll('[data-slot]')].map(el => {
+  const all = [...document.querySelectorAll('[data-slot]')].map(el => {
     const svg = [...el.querySelectorAll('svg')], figures = svg.map(read);
     return { el, svg, figures, leave: +el.dataset.leave || .45, from: figures[0], to: figures[0], start: -1e9, photo: el.querySelector('img'), shown: 0 };
   });
+  // On wide screens the four projects share one figure that changes; on narrow ones each has its own, above its text
+  const stage = all.find(s => s.el.dataset.slot === 'projects'), wide = matchMedia('(min-width: 60rem)');
+  const own = stage?.svg.map((v, i) => ({ el: v, svg: [v], figures: [stage.figures[i]], leave: stage.leave, from: stage.figures[i], to: stage.figures[i], start: -1e9, shown: 0 }));
+  let slots;
+  const arrange = () => { slots = all.flatMap(s => s === stage && !wide.matches ? own : [s]); };
+  arrange();
   const texts = [...document.querySelectorAll('main h1, main h2, main h3, main p, main li b, main li span, main dt, main dd, main .button')];
   const screens = [...document.querySelectorAll('[data-screen]')];
-  let W, H, dpr, ink, paper, queued = 0;
+  let W, H, spare, tall, dpr, ink, paper, queued = 0;
 
   const place = (s, f, k, o) => {
     const u = Math.min(s.r.width / f.w, s.r.height / f.h), c = f.cells[k];
@@ -60,6 +66,8 @@
   const A = {}, B = {}, O = {};
   const draw = now => {
     queued = 0;
+    // The canvas travels with the page, a little taller than the screen on both sides, so the squares also show behind a see-through toolbar
+    const at = Math.max(0, Math.min(scrollY - spare, document.body.offsetHeight - tall)), up = at - scrollY;
     for (const s of slots) {
       s.r = s.el.getBoundingClientRect();
       if (s.photo) { s.shown = clamp((H * .6 - s.r.top - s.r.height / 2) / (H * .1)) * clamp((s.r.bottom - H * s.leave) / (H * .12)); s.photo.style.opacity = s.shown; }
@@ -85,7 +93,7 @@
           o.s *= clamp((d - o.s * .75) / 30);
         }
       }
-      if (o.s < .3 || o.y < -60 || o.y > H + 60) continue;
+      if (o.s < .3 || o.y < up - 60 || o.y > up + tall + 60) continue;
       const h = o.s / 2;
       if (Math.abs(o.g % (Math.PI / 2)) < .001) {
         const snap = v => Math.round(v * dpr) / dpr, x = snap(o.x - h), y = snap(o.y - h);
@@ -96,9 +104,10 @@
       }
     }
     // Blue on paper, paper on blue, cut exactly where the section ends
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    canvas.style.transform = `translateY(${at}px)`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, -up * dpr); ctx.clearRect(0, up, W, tall);
     const fill = (colour, outside) => {
-      ctx.save(); ctx.beginPath(); if (outside) ctx.rect(0, 0, W, H);
+      ctx.save(); ctx.beginPath(); if (outside) ctx.rect(0, up, W, tall);
       for (const r of blue) ctx.rect(r.left, r.top, r.width, r.height);
       ctx.clip('evenodd'); ctx.fillStyle = colour; ctx.fill(path); ctx.restore();
     };
@@ -109,7 +118,7 @@
   const measure = () => {
     for (const s of slots) if ('layouts' in s.el.dataset) s.from = s.to = s.figures[s.svg.findIndex(v => getComputedStyle(v).display !== 'none')];
     W = root.clientWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = W * dpr; canvas.height = H * dpr;
+    spare = Math.round(H * .3); tall = Math.min(H + 2 * spare, document.body.offsetHeight); canvas.width = W * dpr; canvas.height = tall * dpr; canvas.style.height = `${tall}px`;
     const css = getComputedStyle(root); ink = css.getPropertyValue('--color-primary'); paper = css.getPropertyValue('--color-neutral'); ask();
   };
   const toggle = () => {
@@ -120,32 +129,34 @@
   };
   const flip = (s, f) => { if (s.to === f) return; s.from = s.to; s.to = f; s.start = performance.now(); if (!still()) ask(); };
   calm.forEach(m => m.addEventListener('change', toggle)); toggle();
+  // The page changes height when the font arrives: the canvas must never be what keeps it long
+  new ResizeObserver(() => { if (!still()) measure(); }).observe(document.body);
 
-  // Projects: the text being read chooses the figure
-  const stage = slots.find(s => s.el.dataset.slot === 'projects');
+  // Projects, wide screens: the text being read chooses the figure
   if (stage) {
-    const rows = [...document.querySelectorAll('[data-project]')], wide = matchMedia('(min-width: 60rem)');
+    const rows = [...document.querySelectorAll('[data-project]')];
     const pick = row => { const i = rows.indexOf(row); stage.svg.forEach((s, j) => s.classList.toggle('on', j === i)); flip(stage, stage.figures[i]); };
     const inside = new Set();
     let seen;
     const watch = () => {
-      seen?.disconnect(); inside.clear();
-      seen = new IntersectionObserver(all => {
-        for (const e of all) inside[e.isIntersecting ? 'add' : 'delete'](e.target);
+      seen?.disconnect(); inside.clear(); arrange(); if (!still()) measure();
+      if (!wide.matches) return;
+      seen = new IntersectionObserver(seenNow => {
+        for (const e of seenNow) inside[e.isIntersecting ? 'add' : 'delete'](e.target);
         const top = rows.findLast(r => inside.has(r)); if (top) pick(top);
-      }, { rootMargin: wide.matches ? '-62% 0px -37% 0px' : '-74% 0px -25% 0px' });
+      }, { rootMargin: '-62% 0px -37% 0px' });
       rows.forEach(r => seen.observe(r));
     };
     wide.addEventListener('change', watch); watch();
   }
 
   // Research: 420 examples in four shards. Forgetting 40 of them means retraining one shard, not four (the SISA method)
-  const lab = slots.find(s => s.el.dataset.slot === 'research');
+  const lab = all.find(s => s.el.dataset.slot === 'research');
   if (lab) {
-    const button = document.querySelector('.forget'), status = document.querySelector('.status'), svg = lab.svg[0], all = cellsOf(svg), full = lab.figures[0], first = 105, last = 210;
+    const button = document.querySelector('.forget'), status = document.querySelector('.status'), svg = lab.svg[0], every = cellsOf(svg), full = lab.figures[0], first = 105, last = 210;
     const gone = new Set(); while (gone.size < 40) gone.add(first + Math.floor(rnd() * 105));
     let r = first;
-    const after = all.map((c, i) => i < first || i >= last ? c : gone.has(i) ? [c[0], 24, 0] : all[r++]);
+    const after = every.map((c, i) => i < first || i >= last ? c : gone.has(i) ? [c[0], 24, 0] : every[r++]);
     const less = { w: full.w, h: full.h, cells: sq.map((_, k) => after[order[k]]) };
     lab.shaken = k => order[k] >= first && order[k] < last;
     button.hidden = false;
@@ -153,13 +164,13 @@
       const forget = lab.to === full;
       button.textContent = forget ? 'Put them back' : 'Forget 40 examples';
       status.textContent = forget ? 'Done. Shard 2 was retrained without them; shards 1, 3 and 4 never moved.' : 'All 420 examples are back in the training set.';
-      svg.querySelector('path').setAttribute('d', pathOf(forget ? after : all));
+      svg.querySelector('path').setAttribute('d', pathOf(forget ? after : every));
       flip(lab, forget ? less : full);
     });
   }
 
   // Landing page of the QR code: the code you just scanned smiles back
-  const scan = slots.find(s => s.el.dataset.slot === 'scan');
+  const scan = all.find(s => s.el.dataset.slot === 'scan');
   if (scan) {
     const smile = () => { scan.svg[0].classList.remove('on'); scan.svg[1].classList.add('on'); flip(scan, scan.figures[1]); };
     if (still()) smile(); else setTimeout(smile, 600);
