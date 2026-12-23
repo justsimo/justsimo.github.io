@@ -118,8 +118,8 @@
   const measure = () => {
     for (const s of slots) if ('layouts' in s.el.dataset) s.from = s.to = s.figures[s.svg.findIndex(v => getComputedStyle(v).display !== 'none')];
     W = root.clientWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
-    spare = Math.round(H * (wide.matches ? .3 : .8));   // phones are flung: the page can outrun the canvas
-     tall = Math.min(H + 2 * spare, document.body.offsetHeight); canvas.width = W * dpr; canvas.height = tall * dpr; canvas.style.height = `${tall}px`;
+    spare = Math.round(H * (wide.matches ? .3 : .5));   // phones are flung: the page can outrun the canvas
+    tall = Math.min(H + 2 * spare, document.body.offsetHeight); canvas.width = W * dpr; canvas.height = tall * dpr; canvas.style.height = `${tall}px`;
     const css = getComputedStyle(root); ink = css.getPropertyValue('--color-primary'); paper = css.getPropertyValue('--color-neutral'); ask();
   };
   const toggle = () => {
