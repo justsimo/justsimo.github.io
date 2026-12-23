@@ -52,7 +52,7 @@
   const C = {}, D = {};
   const inSlot = (o, s, k, now) => {
     const t = (now - s.start) / FLIP;
-    if (t >= 1) { place(s, s.to, k, o); o.s *= 1 - s.shown; return; }
+    if (t >= 1) { place(s, s.to, k, o); if (s.shown) o.s *= 1 - s.shown * clamp((.92 - o.row) / .22); return; }
     place(s, s.from, k, C); place(s, s.to, k, D);
     if (C.x === D.x && C.y === D.y && C.s === D.s && !s.shaken?.(k)) Object.assign(o, D); else between(o, C, D, t, k, .5);
   };
@@ -62,12 +62,12 @@
     queued = 0;
     for (const s of slots) {
       s.r = s.el.getBoundingClientRect();
-      if (s.photo) { s.shown = clamp((H * .66 - s.r.top - s.r.height / 2) / (H * .13)) * clamp((s.r.bottom - H * s.leave) / (H * .12)); s.photo.style.opacity = s.shown; }
+      if (s.photo) { s.shown = clamp((H * .6 - s.r.top - s.r.height / 2) / (H * .1)) * clamp((s.r.bottom - H * s.leave) / (H * .12)); s.photo.style.opacity = s.shown; }
     }
     // Which two figures are we between, and how far
     let i = 0, t = 0;
     for (let j = 0; j < slots.length - 1; j++) {
-      const a = slots[j], b = slots[j + 1].r, end = b.top + b.height / 2 - H * .64, len = Math.max(end - a.r.bottom + H * a.leave, H * .4);
+      const a = slots[j], b = slots[j + 1].r, end = b.top + b.height / 2 - H * .64, len = Math.min(Math.max(end - a.r.bottom + H * a.leave, H * .4), H);
       if (end - len >= 0) { i = j; t = 0; break; }
       if (end > 0) { i = j; t = 1 - end / len; break; }
       i = j + 1; t = 0;

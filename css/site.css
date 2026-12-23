@@ -72,7 +72,7 @@
   .stage svg { grid-area: 1 / 1; visibility: hidden; }
   .stage svg.on { visibility: visible; }
   .texts { grid-area: 2 / 1; }
-  .texts li { min-height: 74svh; display: flex; flex-direction: column; justify-content: center; }
+  .texts li { min-height: 66svh; display: flex; flex-direction: column; justify-content: center; }
   .texts h3 { font-size: var(--size-title); line-height: var(--leading-title); letter-spacing: var(--tracking-title); margin-bottom: 1.1rem; }
   .texts p { max-width: 48ch; }
   .with { font-weight: 650; }
@@ -92,6 +92,8 @@
   .strip [data-slot] { position: absolute; inset: 0; }
   .strip li { position: absolute; left: var(--x); top: var(--y); display: flex; flex-direction: column; justify-content: flex-end; width: 24%; height: calc(100% * 4 / 20.5); padding-bottom: .5em; font-size: clamp(.8rem, 1.25vw, 1.2rem); line-height: 1.25; }
 
+  .strip li.now { font-size: clamp(.8rem, 1.45vw, 1.4rem); }
+
   .record { padding-block: var(--space-lg) var(--space-xl); }
   .record h2 { font-size: var(--size-title); }
   .record dl { margin-top: var(--space-md); border-top: 2px solid; }
@@ -102,6 +104,7 @@
   .me { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--gap); align-items: center; padding-block: 6rem; }
   .me [data-slot] { grid-area: 1 / 2; position: relative; width: min(100%, 78svh); aspect-ratio: 20 / 21; }
   .me img { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(#000 82%, transparent); }
+  .alive .me img { mask-image: linear-gradient(#000 66%, transparent 90%); }
   .me svg { display: none; }
   .alive .me svg { display: block; }
   .me h2 { margin-bottom: var(--space-md); }
@@ -157,7 +160,8 @@
     .stage { grid-area: 2 / 1; z-index: 3; align-self: start; height: 46svh; margin-inline: calc(var(--edge) * -1); padding: 1.5rem var(--edge) 0; background: var(--color-neutral); }
     .stage [data-slot] { height: 36svh; }
     .texts { grid-area: 3 / 1; }
-    .texts li { min-height: 52svh; justify-content: flex-start; padding-top: var(--space-md); }
+    .texts li { display: block; min-height: 56svh; padding-top: 1rem; }
+    .texts h3 { position: sticky; top: 46svh; padding-bottom: .9rem; margin-bottom: .2rem; background: linear-gradient(var(--color-neutral) 82%, transparent); }
     .record dl > div { grid-template-columns: minmax(0, 1fr); }
     .me { min-height: 0; }
     .me [data-slot] { grid-area: auto; }
