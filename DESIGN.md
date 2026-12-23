@@ -1,158 +1,116 @@
 ---
 version: alpha
 name: justsimo
-description: "Portfolio di un ingegnere ML costruito come un ripristino di sistema: uno schermo blu di errore, oggetto vero con luce e profondità, si raddrizza, diventa la pagina e guida la lettura fino al 100%, dove resta il QR. Scuro, un solo accento, Selawik per la voce e un mono per il sistema."
+description: "A personal site drawn with the 420 squares of its own QR code. One blue ink on pale paper, swapped once for a blue screen. The code breaks apart as you scroll, the same squares draw every picture, and at the end they are a QR code again."
 colors:
-  primary: "#ecf0f5"
-  on-primary: "#06090f"
-  neutral: "#06090f"
-  surface: "#0c121c"
-  muted: "#9aa4b3"
-  tertiary: "#5cb0ff"
-  on-tertiary: "#06090f"
-  screen: "#0a6cd1"
-  screen-deep: "#064b94"
-  on-screen: "#ffffff"
+  primary: "#1238c4"
+  on-primary: "#f3f6fb"
+  neutral: "#f3f6fb"
+  focus: "#1238c4"
+fluid:
+  display: 2.45rem
+  heading: 2.3rem
+  title: 1.9rem
+  small-title: 1.4rem
+  lead: 1.125rem
+  body: 1.0625rem
 typography:
   display:
-    fontFamily: Selawik
-    fontSize: 6.2rem
-    fontWeight: 300
-    lineHeight: 1.02
-    letterSpacing: -0.02em
-  manifesto:
-    fontFamily: Selawik
-    fontSize: 4.6rem
-    fontWeight: 300
-    lineHeight: 1.1
-    letterSpacing: -0.02em
+    fontFamily: Archivo
+    fontSize: 4.3rem
+    fontWeight: 640
+    lineHeight: 0.98
+    letterSpacing: -0.035em
   heading:
-    fontFamily: Selawik
-    fontSize: 4.4rem
-    fontWeight: 300
-    lineHeight: 1.04
-    letterSpacing: -0.02em
+    fontFamily: Archivo
+    fontSize: 5rem
+    fontWeight: 640
+    lineHeight: 0.98
+    letterSpacing: -0.035em
+  title:
+    fontFamily: Archivo
+    fontSize: 3.2rem
+    fontWeight: 640
+    lineHeight: 1
+    letterSpacing: -0.035em
+  small-title:
+    fontFamily: Archivo
+    fontSize: 1.75rem
+    fontWeight: 640
+    lineHeight: 1.1
+    letterSpacing: -0.025em
+  lead:
+    fontFamily: Archivo
+    fontSize: 1.3rem
+    fontWeight: 400
+    lineHeight: 1.48
   body:
-    fontFamily: Selawik
+    fontFamily: Archivo
     fontSize: 1.125rem
     fontWeight: 400
-    lineHeight: 1.6
-  code:
-    fontFamily: JetBrains Mono
-    fontSize: 0.75rem
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: 0.14em
-  label:
-    fontFamily: Selawik
-    fontSize: 1rem
-    fontWeight: 600
-    lineHeight: 1.2
+    lineHeight: 1.55
 rounded:
-  sm: 8px
-  md: 14px
-  lg: 22px
-  full: 999px
+  base: 0px
 spacing:
-  unit: 8px
-  xs: 8px
-  sm: 16px
-  md: 32px
-  lg: 64px
-  xl: 128px
+  xs: 0.5rem
+  sm: 1rem
+  md: 2rem
+  lg: 4rem
+  xl: 7rem
 motion:
   ui:
-    duration: 200ms
-    timingFunction: "cubic-bezier(.16, 1, .3, 1)"
-  scene:
-    duration: 900ms
-    timingFunction: "cubic-bezier(.16, 1, .3, 1)"
+    duration: 160ms
+    timingFunction: "cubic-bezier(.22, 1, .36, 1)"
 components:
   page:
     backgroundColor: "{colors.neutral}"
     textColor: "{colors.primary}"
     typography: "{typography.body}"
-  card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.muted}"
-    rounded: "{rounded.lg}"
   screen:
-    backgroundColor: "{colors.screen}"
-    textColor: "{colors.on-screen}"
-    rounded: "{rounded.md}"
-  manifesto:
-    backgroundColor: "{colors.screen-deep}"
-    textColor: "{colors.on-screen}"
-    typography: "{typography.manifesto}"
-  stop-code:
-    textColor: "{colors.tertiary}"
-    typography: "{typography.code}"
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.lead}"
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    typography: "{typography.label}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.base}"
     height: 48px
-  button-hover:
-    backgroundColor: "{colors.tertiary}"
-    textColor: "{colors.on-tertiary}"
-  fix-word:
-    textColor: "{colors.tertiary}"
-  caption:
-    textColor: "{colors.muted}"
+  focus-ring:
+    textColor: "{colors.focus}"
 ---
 
 # DESIGN.md: justsimo
 
-> Generato da `projects/justsimo/direction.md` del kit website-maker (direzione C "Errore risolto", v2 "Ripristino",
-> approvata da Simone il 21/12/2026 sul prototipo in movimento). Ogni modifica al sito usa solo questi token.
+> Direction A, "420 squares", chosen by Simone on 23 December 2026. This file is the only source of colours, type and spacing:
+> `wm design css DESIGN.md css/token.css` writes the CSS variables.
 
 ## Overview
-Una sola metafora che fa da meccanismo: il sito è un **ripristino di sistema**. Si arriva su uno schermo blu (oggetto
-inclinato con luce e riflesso), che scorrendo si raddrizza e riempie la pagina; dentro c'è il manifesto. L'intestazione
-mostra la fase (`04 / 08 · Research`) e la percentuale; al 100% resta solo il QR, grande e centrato.
-Tre aggettivi: preciso, asciutto, autoironico.
-**Firma tipografica:** in ogni titolo una parola sbagliata si barra e arriva quella giusta in accento
-("work ~~on demo day~~ next month", "models to ~~remember~~ forget"). La parola barrata è `aria-hidden`.
+The QR code of the first version of the site has 420 dark modules. They are the only drawing material here: scrolling takes the code
+apart, and the same squares become the blue screen's smile, a training set that can forget, the projects, ten years of months,
+a portrait, and the QR code again. **Signature move:** squares flying from one figure to the next, on a 2D canvas driven by scroll.
+Every figure is also an SVG in the HTML, which is what people see without JavaScript, with reduced motion, with forced colours and in print.
 
 ## Colors
-- `neutral` notte `#06090f`, `surface` `#0c121c`: fondo e schede.
-- `primary` `#ecf0f5` (17,6:1), `muted` `#9aa4b3` (8,2:1): testo.
-- `tertiary` `#5cb0ff` (8,6:1): **unico accento** dell'interfaccia (codici, parola corretta, avanzamento, focus).
-- `screen` `#0a6cd1` e `screen-deep` `#064b94`: solo nell'oggetto schermo, nel manifesto e nella cornice del QR.
-  Sul manifesto le parole "spente" sono bianche al 50% (3,35:1, testo ≥ 32 px).
+One ink, `primary`, on one paper, `neutral` (contrast 8.1:1). Blue comes from the original blue screen; the pair is swapped only in the
+screen sections. No third colour: the portrait is the one full-colour thing on the site.
 
 ## Typography
-**Selawik** (SIL OFL 1.1), il carattere della schermata blu: Light 300 per display e titoli, Regular 400 per il testo,
-Semibold 600 per bottoni ed enfasi. **JetBrains Mono** (sottoinsieme ASCII, 5 KB) per la voce del sistema: stop code,
-fasi, date del log, etichette. Display `clamp(2.8rem, 1rem + 5.6vw, 6.2rem)`, titoli `clamp(2.2rem, 1.2rem + 3.6vw, 4.4rem)`.
+Archivo (SIL OFL 1.1), one variable file limited to width 100-112 and weight 400-700. Titles use width 112, close in proportion to the squares.
 
 ## Layout
-Contenitore 84rem, margini `clamp(1.25rem, 4vw, 4rem)`. Hero 60/40 (testo, schermo); testate asimmetriche (titolo
-a sinistra, lead a destra). Ritmo: scena (hero) → scena (manifesto) → libera (ora) → scena (ricerca) → scena
-orizzontale (lavoro) → libere (log, fuori) → scena finale (QR). Su mobile una colonna, lo schermo sopra il testo.
-
-## Elevation & Depth
-Profondità solo dall'oggetto: prospettiva 3D, bagliore blu e riflesso sotto lo schermo e la cornice del QR (un'unica
-fonte di luce). Il resto è piatto con linee da 1 px al 12%.
+Full width with fluid margins. Hero: text left, code right. Projects: a pinned figure beside the text, then four small ones side by side.
+On phones the figure sits above its text. Text measure stays under 62 characters.
 
 ## Shapes
-Schede 22 px, schermo 14 px, bottoni a pillola.
+Squares, radius 0, no shadows, no borders except the rules of the closing list.
 
 ## Motion & Micro-interaction
-Tutto nativo: animazioni CSS a tempo (apertura, solo con JS) e scroll-driven dentro `@supports (animation-timeline: view())`;
-`@property` per contatori interi. Momenti: accensione dello schermo e `:(` → `:)`; schermo che entra nella pagina;
-manifesto che si accende parola per parola con "demo day" barrato e "build" che si illumina; parole del paper che si
-dimenticano; progetti in orizzontale con contatore `01 / 03`; righe del log che si stampano; 0 → 100% e QR che esce.
-Con `prefers-reduced-motion: reduce` o senza supporto la pagina è statica e completa.
+Only the squares move. In flight they shrink near text, so they never cover it. Figures hold still while they are being read.
+`prefers-reduced-motion: reduce` shows the still page.
 
 ## Voice & Content Strategy
-Inglese. Preciso, asciutto, autoironico. Usare: measurable, reliable, in production. Evitare: passionate, cutting-edge.
-
-## Components
-Bottone pillola chiaro (hover accento), link sottolineati, menu popover, schede con numerale a contorno, log in tabella,
-skip link, footer breve.
+English, first person, dry and precise. Every fact comes from the original site or from Simone. No slogans, no emoji.
 
 ## Do's and Don'ts
-- Do: colore saturo solo nell'oggetto schermo; un solo accento; la barra-e-correggi solo nei titoli e nel manifesto.
-- Don't: emoji, chip di skill, più di un accento, movimento senza legame col ripristino, pin su più di 4 scene.
+- Do: draw new figures in `tools/figures.mjs`, with 420 squares at most, from something true about the subject.
+- Don't: add colours, icons, cards, shadows, or a second kind of movement.

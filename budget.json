@@ -1,13 +1,11 @@
 {
-  "_nota": "Pesi trasferiti per pagina in KB (compressi). Sito tipografico: budget stretti di proposito. CSS 30: la coreografia di scroll (v2, 21/12/2026) pesa ~27 KB non compressi, ~6 KB gzip.",
-  "html_kb": 30,
-  "css_kb": 30,
-  "js_kb": 5,
-  "font_kb": 50,
-  "img_kb": 150,
-  "totale_kb": 250,
+  "_nota": "Compressed weight per page in KB. The HTML holds every figure as SVG squares.",
+  "html_kb": 35,
+  "css_kb": 15,
+  "js_kb": 8,
+  "font_kb": 40,
+  "img_kb": 80,
+  "totale_kb": 180,
   "terze_parti_ammesse": [],
-  "noindex_voluto": [
-    "scan.html"
-  ]
+  "noindex_voluto": ["scan.html"]
 }
