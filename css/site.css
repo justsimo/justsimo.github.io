@@ -3,7 +3,8 @@
   @font-face { font-family: "Archivo ripiego"; src: local("Arial"); size-adjust: 102%; ascent-override: 86%; descent-override: 20.6%; line-gap-override: 0%; }
 
   *, ::before, ::after { box-sizing: border-box; margin: 0; }
-  html { scroll-behavior: smooth; text-size-adjust: 100%; }
+  html { text-size-adjust: 100%; }
+  html:focus-within { scroll-behavior: smooth; }
   body { --edge: clamp(1.25rem, 4vw, 4rem); --gap: clamp(2rem, 6vw, 7rem); background: var(--color-neutral); color: var(--color-primary); font: var(--weight-body) var(--size-body) / var(--leading-body) var(--font-body); overflow-x: clip; }
   h1, h2, h3 { font-family: var(--font-heading); font-stretch: 112%; font-weight: var(--weight-heading); text-wrap: balance; }
   h1 { font-size: var(--size-display); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
@@ -180,7 +181,7 @@
 
 @layer motion {
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    html:focus-within { scroll-behavior: auto; }
     .button { transition: none; }
   }
   @media print {
