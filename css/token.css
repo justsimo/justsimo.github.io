@@ -1,0 +1,48 @@
+/* Generato da DESIGN.md con `wm design css`: non modificare a mano. */
+@layer reset, tokens, base, layout, components, utilities, motion;
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+    --color-primary: #1238c4;
+    --color-on-primary: #f3f6fb;
+    --color-neutral: #f3f6fb;
+    --color-focus: #1238c4;
+    --font-display: "Archivo", "Archivo ripiego", system-ui, sans-serif;
+    --size-display: clamp(2.45rem, 1.8333rem + 2.7407vw, 4.3rem);
+    --weight-display: 640;
+    --leading-display: 0.98;
+    --tracking-display: -0.035em;
+    --font-heading: "Archivo", "Archivo ripiego", system-ui, sans-serif;
+    --size-heading: clamp(2.3rem, 1.4rem + 4vw, 5rem);
+    --weight-heading: 640;
+    --leading-heading: 0.98;
+    --tracking-heading: -0.035em;
+    --font-title: "Archivo", "Archivo ripiego", system-ui, sans-serif;
+    --size-title: clamp(1.9rem, 1.4667rem + 1.9259vw, 3.2rem);
+    --weight-title: 640;
+    --leading-title: 1;
+    --tracking-title: -0.035em;
+    --font-small-title: "Archivo", "Archivo ripiego", system-ui, sans-serif;
+    --size-small-title: clamp(1.4rem, 1.2833rem + 0.5185vw, 1.75rem);
+    --weight-small-title: 640;
+    --leading-small-title: 1.1;
+    --tracking-small-title: -0.025em;
+    --font-lead: "Archivo", "Archivo ripiego", system-ui, sans-serif;
+    --size-lead: clamp(1.125rem, 1.0667rem + 0.2593vw, 1.3rem);
+    --weight-lead: 400;
+    --leading-lead: 1.48;
+    --font-body: "Archivo", "Archivo ripiego", system-ui, sans-serif;
+    --size-body: clamp(1.0625rem, 1.0417rem + 0.0926vw, 1.125rem);
+    --weight-body: 400;
+    --leading-body: 1.55;
+    --radius-base: 0px;
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 2rem;
+    --space-lg: 4rem;
+    --space-xl: 7rem;
+    --dur-ui: 160ms;
+    --ease-ui: cubic-bezier(.22, 1, .36, 1);
+  }
+}
