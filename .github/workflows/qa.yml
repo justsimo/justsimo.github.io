@@ -1,0 +1,39 @@
+# Copiare in .github/workflows/qa.yml nel repository del sito.
+# Lancia `wm qa` del kit a ogni push e pull request. Il kit è in un repository privato:
+# serve un secret WM_KIT_TOKEN (token di sola lettura su justsimo/website-maker).
+# SITO: cartella da controllare (per Astro la cartella di build, es. dist).
+name: QA
+on:
+  push:
+    branches: [master]
+  pull_request:
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    env:
+      SITO: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: justsimo/website-maker
+          token: ${{ secrets.WM_KIT_TOKEN }}
+          path: .wm
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Per Astro: aggiungere qui `npm ci && npm run build` e impostare SITO: dist
+      # Il kit va spostato fuori dal sito, altrimenti html-validate controlla anche i suoi modelli
+      - name: wm qa
+        run: |
+          mv .wm "$RUNNER_TEMP/wm"
+          bash "$RUNNER_TEMP/wm/strumenti/wm" qa "$SITO" --report "$RUNNER_TEMP/qa-report"
+          cp -R "$RUNNER_TEMP/qa-report" qa-report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-report
+          path: ${{ runner.temp }}/qa-report

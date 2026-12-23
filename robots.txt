@@ -1,0 +1,5 @@
+# Profilo pubblico: motori di ricerca e assistenti AI sono i benvenuti.
+User-agent: *
+Allow: /
+
+Sitemap: https://justsimo.github.io/sitemap.xml
