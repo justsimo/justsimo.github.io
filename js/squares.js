@@ -118,8 +118,7 @@
   const measure = () => {
     for (const s of slots) if ('layouts' in s.el.dataset) s.from = s.to = s.figures[s.svg.findIndex(v => getComputedStyle(v).display !== 'none')];
     W = root.clientWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
-    spare = Math.round(H * (wide.matches ? .3 : .5));   // phones are flung: the page can outrun the canvas
-    tall = Math.min(H + 2 * spare, document.body.offsetHeight); canvas.width = W * dpr; canvas.height = tall * dpr; canvas.style.height = `${tall}px`;
+    spare = Math.round(H * .3); tall = Math.min(H + 2 * spare, document.body.offsetHeight); canvas.width = W * dpr; canvas.height = tall * dpr; canvas.style.height = `${tall}px`;
     const css = getComputedStyle(root); ink = css.getPropertyValue('--color-primary'); paper = css.getPropertyValue('--color-neutral'); ask();
   };
   const toggle = () => {
@@ -130,6 +129,8 @@
   };
   const flip = (s, f) => { if (s.to === f) return; s.from = s.to; s.to = f; s.start = performance.now(); if (!still()) ask(); };
   calm.forEach(m => m.addEventListener('change', toggle)); toggle();
+  // The page changes height when the font arrives: the canvas must never be what keeps it long
+  new ResizeObserver(() => { if (!still()) measure(); }).observe(document.body);
 
   // Projects, wide screens: the text being read chooses the figure
   if (stage) {
